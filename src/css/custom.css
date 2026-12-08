@@ -630,18 +630,6 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.theme-doc-sidebar-item-link > .menu__link--active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 1.15rem;
-  border-radius: 0 3px 3px 0;
-  background-color: var(--vendaai-text);
-}
-
 /* O ativo genérico usa peso 600; no link de topo isso *reduziria* o peso.
  * Precisa vir depois do bloco acima — mesma especificidade, ganha a ordem. */
 .theme-doc-sidebar-item-link-level-1 > .menu__link--active {
@@ -846,6 +834,7 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
   margin-left: auto;
   margin-right: auto;
   max-width: 100%;
+  height: auto;
   border: 1px solid var(--vendaai-border);
   border-radius: var(--vendaai-print-radius);
   box-shadow: var(--vendaai-print-shadow);
@@ -993,7 +982,7 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
 
 /* ===== HERO ===== */
 .landing-hero {
-  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+  background: #ffffff;
   border-radius: 16px;
   padding: 4rem 2.5rem;
   margin: 0.5rem 0 3rem;
@@ -1002,7 +991,7 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
 }
 
 [data-theme='dark'] .landing-hero {
-  background: linear-gradient(135deg, #212225 0%, #1c1d20 100%);
+  background: #1f2023;
   border-color: rgba(255, 255, 255, 0.07);
 }
 
@@ -1156,14 +1145,6 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
 
 [data-theme='dark'] .landing-tipo:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.landing-tipo--padrao {
-  border-top: 4px solid var(--vendaai-green);
-}
-
-.landing-tipo--modulado {
-  border-top: 4px solid var(--ifm-color-primary);
 }
 
 .landing-tipo__icon {
@@ -1392,11 +1373,7 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
   padding: 1.75rem 2rem;
   border: 1px solid var(--vendaai-border);
   border-radius: 16px;
-  background: linear-gradient(
-    135deg,
-    var(--vendaai-surface-elevated) 0%,
-    var(--vendaai-surface) 100%
-  );
+  background: var(--vendaai-surface-elevated);
 }
 
 .contato-card__info {
@@ -1634,14 +1611,6 @@ p > .selo:only-child {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-.habilitar-card--padrao {
-  border-top: 4px solid var(--vendaai-green);
-}
-
-.habilitar-card--modulado {
-  border-top: 4px solid var(--ifm-color-primary);
-}
-
 .habilitar-card__icon {
   margin-bottom: 1rem;
 }
@@ -1770,7 +1739,6 @@ p > .selo:only-child {
 /* Objetivo como card destacado com accent primário */
 .doc-header__objetivo {
   border: 1px solid var(--vendaai-border);
-  border-left: 4px solid var(--ifm-color-primary);
   border-radius: 10px;
   padding: 1.25rem 1.5rem;
   background-color: var(--vendaai-surface-elevated);
@@ -2273,7 +2241,6 @@ button[class*='collapseSidebarButton']::before {
   border-radius: 10px;
   background-color: var(--vendaai-surface-elevated);
   border: 1px solid var(--vendaai-border);
-  border-left: 4px solid var(--ifm-color-primary);
   margin: 1.5rem 0;
   font-size: 0.92rem;
   line-height: 1.45;
@@ -2623,4 +2590,19 @@ button[class*='collapseSidebarButton']::before {
   line-height: 1.6;
   color: var(--vendaai-text-muted);
   margin: 0;
+}
+
+/* Avisos (:::info e afins): borda fina neutra, sem a faixa lateral
+ * colorida do tema. */
+.theme-admonition {
+  border: 1px solid var(--vendaai-border);
+}
+
+/* Tabelas das páginas centralizadas na coluna de texto. Continuam rolando
+ * na horizontal em telas estreitas. */
+.theme-doc-markdown table {
+  width: max-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }

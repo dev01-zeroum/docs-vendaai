@@ -1,6 +1,6 @@
 // docusaurus.config.js
 module.exports = {
-  title: 'Atualizações ZEROUM',
+  title: 'Documentação ZEROUM',
   tagline: 'Documentação oficial',
   favicon: '/favicon.ico',
 
@@ -66,7 +66,10 @@ module.exports = {
         // O site não tem blog; sem isso o v3 publica uma rota /blog vazia.
         blog: false,
         theme: {
-          customCss: require.resolve('./src/css/custom.css'),
+          customCss: [
+            require.resolve('./src/css/custom.css'),
+            require.resolve('./src/css/produtos.css'),
+          ],
         },
         sitemap: {
           // Manual técnico é acessível apenas por link: fora do sitemap
@@ -85,6 +88,7 @@ module.exports = {
   clientModules: [
     require.resolve('./src/clientModules/imageZoom.js'),
     require.resolve('./src/clientModules/impressaoClara.js'),
+    require.resolve('./src/clientModules/transicaoTema.js'),
   ],
 
   // Busca local: indexa em tempo de build e roda no navegador, sem
@@ -123,11 +127,11 @@ module.exports = {
       {
         name: 'description',
         content:
-          'Documentação oficial do VendaAI: manual do sistema, atualizações de produto e canais de suporte.',
+          'Documentação oficial dos produtos ZEROUM: VendaAI, SeuBI, Zumdesk e Dosan.',
       },
       // O Docusaurus já emite og:image/og:title/twitter:card. Aqui entra
       // só o que ele não deduz sozinho.
-      {property: 'og:site_name', content: 'Atualizações ZEROUM'},
+      {property: 'og:site_name', content: 'Documentação ZEROUM'},
       {property: 'og:locale', content: 'pt_BR'},
     ],
 
@@ -138,19 +142,20 @@ module.exports = {
     },
     docs: {
       sidebar: {
-        // As seções do menu ficam sempre à vista (visual editorial do
-        // custom.css). Recolher uma não fecha as outras.
-        autoCollapseCategories: false,
+        // O menu lista os quatro produtos recolhidos; abrir um fecha o
+        // outro, e só o caminho da página atual fica aberto.
+        autoCollapseCategories: true,
         hideable: true,
       },
     },
     navbar: {
       title: '',
       logo: {
-        alt: 'Logo VendaAI',
-        src: 'img/logo.svg',
-        srcDark: 'img/logo_branco.svg',
-        width: 130,
+        alt: 'ZEROUM Software House',
+        src: 'img/zeroum-logo.png',
+        srcDark: 'img/zeroum-logo-branco.png',
+        width: 137,
+        height: 30,
       },
       items: [
         {

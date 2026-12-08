@@ -5,16 +5,23 @@ description: 'Manual de uso do Dosan — visão geral dos módulos e dos fluxos 
 hide_title: true
 ---
 
-import ManualHeader from '@site/src/components/manual/ManualHeader';
+import ProdutoSobre from '@site/src/components/produtos/ProdutoSobre';
 import LinksGrid from '@site/src/components/shared/LinksGrid';
 
-<ManualHeader
+<ProdutoSobre
+  produto="dosan"
   titulo="Manual do Dosan"
-  resumo="Guia dos módulos e dos principais fluxos da operação logística.">
+  resumo="Guia dos módulos e dos principais fluxos da operação logística."
+  destaques={[
+    {icon: 'map', titulo: 'Rotas', desc: 'Planejamento e sequência de paradas de cada entregador.'},
+    {icon: 'truck', titulo: 'Entregas', desc: 'Consulta, documentos e comprovação da entrega.'},
+    {icon: 'target', titulo: 'Rastreio', desc: 'Localização dos motoristas em tempo real.'},
+    {icon: 'box', titulo: 'Cargas', desc: 'Montagem de cargas e romaneios.'},
+  ]}>
 
 O **Dosan** centraliza o planejamento, a distribuição e o acompanhamento de entregas, desde a entrada dos documentos até a execução da rota pelo entregador.
 
-</ManualHeader>
+</ProdutoSobre>
 
 Este manual segue a ordem dos módulos no menu lateral do Dosan. Para entender a sequência da operação, consulte o **Fluxo principal** abaixo e acesse a página do módulo correspondente à atividade que será executada.
 

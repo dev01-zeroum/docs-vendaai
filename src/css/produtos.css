@@ -1,0 +1,472 @@
+/* Produtos ZEROUM: home, ícone de produto, troca de produto no menu
+ * lateral e abas da barra superior. Usa os tokens do custom.css. */
+
+/* ---------- Ícone de produto ---------- */
+.produto-icone {
+  display: inline-flex;
+  flex: none;
+}
+.produto-icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* O símbolo do Dosan é azul-marinho e some no tema escuro: clareia
+ * mantendo o matiz (o fundo do PNG é transparente). */
+[data-theme='dark'] .produto-icone--dosan img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- Menu lateral ----------
+ * Só texto: a home e um item por produto, no peso normal. */
+.theme-doc-sidebar-menu > .sidebar-produto {
+  margin-top: 0.1rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+/* Seção aberta no tom do texto, sem a cor de destaque do tema. */
+.theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__link--active {
+  color: var(--vendaai-text-strong);
+}
+.sidebar-produto > .menu__link,
+.sidebar-produto > .menu__list-item-collapsible > .menu__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vendaai-text);
+}
+.theme-doc-sidebar-menu > .theme-doc-sidebar-item-link-level-1 > .menu__link {
+  font-weight: 500;
+}
+
+/* ---------- Home ----------
+ * Cada card usa as cores do próprio produto (--zx-c1 e --zx-c2, vindas de
+ * src/produtos.js): um topo tingido com o logo, e o destaque do
+ * hover na mesma cor. */
+.zx-home {
+  padding: 0.5rem 0 2rem;
+}
+.zx-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(79, 195, 247, 0.14);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vendaai-accent);
+}
+
+.zx-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2.75rem 1.5rem 3rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 24px;
+  background: var(--vendaai-surface);
+}
+.zx-hero__marca {
+  width: 220px;
+  max-width: 70%;
+}
+.zx-hero__titulo {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+.zx-hero__destaque {
+  color: #2c86f2;
+}
+[data-theme='dark'] .zx-hero__destaque {
+  color: #5fa9ff;
+}
+.zx-hero__lead {
+  max-width: 540px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: var(--vendaai-text-muted);
+}
+
+.zx-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+.zx-produto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 18px;
+  background: var(--vendaai-surface);
+  color: var(--vendaai-text);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.zx-produto:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--zx-c1) 55%, transparent);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--zx-c1) 28%, transparent);
+  text-decoration: none;
+  color: var(--vendaai-text);
+}
+.zx-produto__topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  padding: 0 1.25rem;
+  background: color-mix(in srgb, var(--zx-c1) 14%, transparent);
+}
+[data-theme='dark'] .zx-produto__topo {
+  background: color-mix(in srgb, var(--zx-c1) 20%, transparent);
+}
+.zx-produto__nome {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 1.5rem;
+  transition: transform 0.2s ease;
+}
+.zx-produto:hover .zx-produto__nome {
+  transform: scale(1.05);
+}
+.zx-produto__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+.zx-produto__tipo {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--zx-c1) 70%, var(--vendaai-text-strong));
+}
+.zx-produto__desc {
+  flex: 1;
+  font-size: 0.92rem;
+  color: var(--vendaai-text-muted);
+}
+.zx-produto__status {
+  margin-bottom: 0.9rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #b45309;
+}
+[data-theme='dark'] .zx-produto__status {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+.zx-produto__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--zx-c1) 75%, var(--vendaai-text-strong));
+}
+.zx-produto__abrir svg {
+  transition: transform 0.2s ease;
+}
+.zx-produto:hover .zx-produto__abrir svg {
+  transform: translateX(3px);
+}
+[data-theme='dark'] .zx-produto__tipo,
+[data-theme='dark'] .zx-produto__abrir {
+  color: color-mix(in srgb, var(--zx-c2) 80%, white);
+}
+
+.zx-dica {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--vendaai-text-muted);
+}
+
+@media (max-width: 996px) {
+  .zx-produtos {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2rem;
+  }
+}
+@media (max-width: 600px) {
+  .zx-produtos {
+    grid-template-columns: 1fr;
+  }
+  .zx-hero {
+    padding: 2rem 1rem 2.25rem;
+  }
+}
+
+/* A home é uma página de docs: os títulos não herdam a cor de destaque. */
+.zx-home h1,
+.zx-home h2,
+.zx-home h3 {
+  color: var(--vendaai-text-strong);
+}
+
+/* Os ícones e o logo da home não são prints: sem a moldura, a sombra e o
+ * escurecimento que o custom.css aplica às imagens das páginas. */
+.theme-doc-markdown .zx-home img,
+.theme-doc-markdown .zx-sobre img {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  cursor: auto;
+}
+.theme-doc-markdown .zx-home .zx-hero__marca {
+  display: block;
+  margin: 0 auto 1.25rem;
+}
+[data-theme='dark'] .theme-doc-markdown .zx-home .produto-icone--dosan img,
+[data-theme='dark'] .theme-doc-markdown .zx-sobre .produto-icone--dosan img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- Logo de produto ---------- */
+.produto-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+}
+.produto-logo--texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--vendaai-text-strong);
+}
+.theme-doc-markdown .zx-home img.produto-logo,
+.theme-doc-markdown .zx-sobre img.produto-logo {
+  width: auto;
+}
+/* Recuo leve no conteúdo do produto, para ler a hierarquia. */
+.theme-doc-sidebar-menu > .sidebar-produto > .menu__list {
+  padding-left: 0.6rem;
+}
+
+/* ---------- Logo da ZEROUM na barra superior ----------
+ * O tema fixa a altura do logo; a largura acompanha para não distorcer. */
+.navbar__logo {
+  height: 30px;
+}
+.navbar__logo img {
+  width: auto;
+}
+
+/* ---------- Transições ----------
+ * Entrada suave do conteúdo a cada página, cards da home em cascata e o
+ * menu que abre deslizando. Nada disso roda para quem pediu ao sistema
+ * menos movimento. */
+@keyframes zx-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-doc-markdown {
+    animation: zx-entrada 0.35s ease-out backwards;
+  }
+  .zx-produto {
+    animation: zx-entrada 0.45s ease-out backwards;
+  }
+  .zx-produto:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .zx-produto:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .zx-produto:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .menu__list-item:not(.menu__list-item--collapsed) > .menu__list > .menu__list-item {
+    animation: zx-entrada 0.25s ease-out backwards;
+  }
+  .menu__caret::before,
+  .menu__link--sublist-caret::after {
+    transition: transform 0.2s ease;
+  }
+}
+
+/* Troca de tema (src/clientModules/transicaoTema.js): sem o cross-fade
+ * padrão, só o círculo do tema novo crescendo por cima do antigo. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+/* Durante a troca, as cores mudam de uma vez: senão a foto do tema novo
+ * sai com cores no meio da transição. */
+html.trocando-tema *,
+html.trocando-tema *::before,
+html.trocando-tema *::after {
+  transition: none !important;
+}
+
+/* ---------- Página "Sobre" de cada produto (ProdutoSobre.jsx) ----------
+ * Painel tingido com a cor do produto (cor chapada) e os destaques
+ * em cards com ícone. */
+.zx-sobre {
+  margin: 0 0 2rem;
+}
+.zx-sobre__painel {
+  padding: 1.75rem 2rem 2rem;
+  border: 1px solid color-mix(in srgb, var(--zx-c1) 28%, var(--vendaai-border));
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zx-c1) 8%, var(--vendaai-surface));
+}
+[data-theme='dark'] .zx-sobre__painel {
+  background: color-mix(in srgb, var(--zx-c1) 12%, var(--vendaai-surface));
+}
+.zx-sobre__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.zx-sobre__topo .botao-imprimir {
+  margin-top: 0;
+}
+.zx-sobre__tipo {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--zx-c1) 16%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--zx-c1) 70%, var(--vendaai-text-strong));
+}
+[data-theme='dark'] .zx-sobre__tipo {
+  color: color-mix(in srgb, var(--zx-c2) 75%, white);
+}
+.zx-sobre__titulo {
+  font-size: clamp(1.9rem, 4vw, 2.5rem) !important;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem !important;
+  color: var(--vendaai-text-strong) !important;
+}
+.zx-sobre__resumo {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  color: var(--vendaai-text-muted);
+}
+.zx-sobre__texto {
+  max-width: 720px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--vendaai-text);
+}
+.zx-sobre__texto p:last-child {
+  margin-bottom: 0;
+}
+.zx-sobre__status {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b45309;
+}
+[data-theme='dark'] .zx-sobre__status {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+
+.zx-sobre__destaques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.zx-sobre__destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0 !important;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 14px;
+  background: var(--vendaai-surface);
+}
+.zx-sobre__destaque strong {
+  font-size: 0.95rem;
+  color: var(--vendaai-text-strong);
+}
+.zx-sobre__destaque > span:last-child {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--vendaai-text-muted);
+}
+.zx-sobre__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 0.35rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--zx-c1) 15%, transparent);
+  color: color-mix(in srgb, var(--zx-c1) 80%, var(--vendaai-text-strong));
+}
+[data-theme='dark'] .zx-sobre__icone {
+  background: color-mix(in srgb, var(--zx-c1) 22%, transparent);
+  color: color-mix(in srgb, var(--zx-c2) 70%, white);
+}
+@media (max-width: 640px) {
+  .zx-sobre__painel {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+}
+
+@media print {
+  .zx-sobre__titulo {
+    font-size: 20pt !important;
+  }
+  .zx-sobre__topo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .zx-sobre__painel,
+  .zx-sobre__destaque {
+    background: transparent !important;
+    border: 1px solid var(--vendaai-border);
+  }
+}

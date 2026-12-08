@@ -17,76 +17,124 @@ module.exports = {
     },
   ],
 
+  // Menu principal: a home da ZEROUM e um item por produto, com o ícone
+  // dele (produtos.css, .sidebar-produto--*). Tudo
+  // começa recolhido; o produto da página atual abre sozinho.
   docs: [
-    {
-      type: 'doc',
-      id: 'index',
-      label: 'Página Inicial',
-      // `key` desambigua a chave de tradução: existe outra "Página
-      // Inicial" (a do Manual). Sem isso o write-translations falha.
-      key: 'home-docs',
-    },
+    {type: 'doc', id: 'home', label: 'Página Inicial', key: 'home-zeroum'},
     {
       type: 'category',
-      label: 'Atualizações',
-      collapsed: false,
+      label: 'VendaAI',
+      className: 'sidebar-produto sidebar-produto--vendaai',
+      link: {type: 'doc', id: 'index'},
       items: [
-        // A edição vigente leva a etiqueta "atual" no menu (estilo em
-        // custom.css). Ao publicar uma edição nova, mova a className para
-        // ela — é o mesmo cuidado que o `novo: true` do EdicoesGrid.jsx.
-        {type: 'doc', id: 'boletim/atualizacoes-01-2025', label: 'Atualizações - Jan/25'},
-        {type: 'doc', id: 'boletim/atualizacoes-06-2025', label: 'Atualizações - Jun/25'},
-        {type: 'doc', id: 'boletim/atualizacoes-01-2026', label: 'Atualizações - Jan/26'},
-        {type: 'doc', id: 'boletim/atualizacoes-06-2026', label: 'Atualizações - Jun/26'},
-        {type: 'doc', id: 'boletim/atualizacoes-07-2026', label: 'Atualizações - Jul/26'},
         {
-          type: 'doc',
-          id: 'boletim/atualizacoes-08-2026',
-          label: 'Atualizações - Ago/26',
-          className: 'sidebar-edicao-atual',
+          type: 'category',
+          label: 'Atualizações',
+          items: [
+            // A edição vigente leva a etiqueta "atual" no menu (estilo em
+            // custom.css). Ao publicar uma edição nova, mova a className para
+            // ela — é o mesmo cuidado que o `novo: true` do EdicoesGrid.jsx.
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-01-2025',
+              label: 'Atualizações - Jan/25',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-06-2025',
+              label: 'Atualizações - Jun/25',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-01-2026',
+              label: 'Atualizações - Jan/26',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-06-2026',
+              label: 'Atualizações - Jun/26',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-07-2026',
+              label: 'Atualizações - Jul/26',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-08-2026',
+              label: 'Atualizações - Ago/26',
+              className: 'sidebar-edicao-atual',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Manual',
+          items: [
+            {type: 'doc', id: 'manual/sobreovendaai', label: 'Sobre o VendaAI'},
+            {type: 'doc', id: 'manual/acessandovendaai', label: 'Acessando o VendaAI'},
+            {
+              type: 'doc',
+              id: 'manual/paginainicial',
+              label: 'Página Inicial',
+              key: 'home-manual',
+            },
+            {type: 'doc', id: 'manual/dashboard', label: 'Dashboard'},
+            {type: 'doc', id: 'manual/negocios', label: 'Negócios (CRM)'},
+            {type: 'doc', id: 'manual/agenda', label: 'Agenda'},
+            {type: 'doc', id: 'manual/catalogo', label: 'Catálogo'},
+            {type: 'doc', id: 'manual/clientes', label: 'Clientes'},
+            {type: 'doc', id: 'manual/vendas', label: 'Vendas'},
+            {type: 'doc', id: 'manual/analisepedidos', label: 'Análise de Pedidos'},
+            {type: 'doc', id: 'manual/consultas', label: 'Consultas'},
+            {type: 'doc', id: 'manual/registros', label: 'Registros'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Fale Conosco',
+          items: [
+            {type: 'doc', id: 'fale-conosco/duvidas', label: 'Suporte e Dúvidas de Uso'},
+            {type: 'doc', id: 'fale-conosco/sugestoes', label: 'Sugestões'},
+            {type: 'doc', id: 'fale-conosco/comercial', label: 'Comercial'},
+          ],
         },
       ],
     },
     {
       type: 'category',
-      label: 'Fale Conosco',
-      collapsed: false,
+      label: 'Zumdesk',
+      className: 'sidebar-produto sidebar-produto--zumdesk',
+      link: {type: 'doc', id: 'zumdesk/index'},
       items: [
-        {type: 'doc', id: 'fale-conosco/duvidas', label: 'Suporte e Dúvidas de Uso'},
-        {type: 'doc', id: 'fale-conosco/sugestoes', label: 'Sugestões'},
-        {type: 'doc', id: 'fale-conosco/comercial', label: 'Comercial'},
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Manual',
-      collapsed: false,
-      items: [
-        {type: 'doc', id: 'manual/sobreovendaai', label: 'Sobre o VendaAI'},
-        {type: 'doc', id: 'manual/acessandovendaai', label: 'Acessando o VendaAI'},
+        {type: 'doc', id: 'zumdesk/acesso', label: 'Acessando o Zumdesk'},
+        {type: 'doc', id: 'zumdesk/abrir-atendimento', label: 'Abrir um atendimento'},
+        {type: 'doc', id: 'zumdesk/acompanhar-e-avaliar', label: 'Acompanhar e avaliar'},
+        {type: 'doc', id: 'zumdesk/atender', label: 'Atender chamados'},
         {
           type: 'doc',
-          id: 'manual/paginainicial',
-          label: 'Página Inicial',
-          key: 'home-manual',
+          id: 'zumdesk/pessoas-e-departamentos',
+          label: 'Pessoas e departamentos',
         },
-        {type: 'doc', id: 'manual/dashboard', label: 'Dashboard'},
-        {type: 'doc', id: 'manual/negocios', label: 'Negócios (CRM)'},
-        {type: 'doc', id: 'manual/agenda', label: 'Agenda'},
-        {type: 'doc', id: 'manual/catalogo', label: 'Catálogo'},
-        {type: 'doc', id: 'manual/clientes', label: 'Clientes'},
-        {type: 'doc', id: 'manual/vendas', label: 'Vendas'},
-        {type: 'doc', id: 'manual/analisepedidos', label: 'Análise de Pedidos'},
-        {type: 'doc', id: 'manual/consultas', label: 'Consultas'},
-        {type: 'doc', id: 'manual/registros', label: 'Registros'},
+        {type: 'doc', id: 'zumdesk/assuntos', label: 'Setores e assuntos'},
+        {type: 'doc', id: 'zumdesk/formularios', label: 'Formulários do assistente'},
+        {type: 'doc', id: 'zumdesk/sla', label: 'SLA'},
+        {
+          type: 'doc',
+          id: 'zumdesk/respostas-e-avaliacoes',
+          label: 'Respostas e avaliações',
+        },
+        {type: 'doc', id: 'zumdesk/dashboard-e-quadros', label: 'Dashboard e quadros'},
+        {type: 'doc', id: 'zumdesk/consulta-rapida', label: 'Consulta rápida'},
       ],
     },
     {
       type: 'category',
-      label: 'Manual Dosan',
-      collapsed: false,
+      label: 'Dosan',
+      className: 'sidebar-produto sidebar-produto--dosan',
+      link: {type: 'doc', id: 'manual-dosan/00inicio'},
       items: [
-        {type: 'doc', id: 'manual-dosan/00inicio', label: 'Sobre o Dosan'},
         {type: 'doc', id: 'manual-dosan/01acesso', label: 'Acessando o Dosan'},
         {
           type: 'doc',
@@ -122,6 +170,12 @@ module.exports = {
           label: 'Uso em dispositivos móveis',
         },
       ],
+    },
+    {
+      type: 'doc',
+      id: 'seubi/index',
+      label: 'SeuBI',
+      className: 'sidebar-produto sidebar-produto--seubi',
     },
   ],
 

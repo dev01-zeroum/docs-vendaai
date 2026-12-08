@@ -1,6 +1,6 @@
 ---
 title: 'Página Inicial'
-slug: /
+slug: /vendaai
 hide_title: true
 hide_table_of_contents: true
 description: 'Documentação oficial das Atualizações ZEROUM — acompanhe a evolução do VendaAI a cada edição.'
