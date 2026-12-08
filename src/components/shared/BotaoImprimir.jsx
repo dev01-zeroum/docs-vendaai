@@ -12,8 +12,8 @@ import Icon from '@site/src/components/shared/Icon';
 // dia com o conteúdo da página.
 //
 // O que faz o PDF sair apresentável é a folha `@media print`
-// do custom.css, que esconde menu, sumário e rodapé e força o
-// tema claro. Sem ela o botão só imprimiria a tela como está.
+// do custom.css, que esconde menu, sumário e rodapé e mantém o
+// tema em uso. Sem ela o botão só imprimiria a tela como está.
 //
 // A linha com a URL de origem é impressa junto: uma página de
 // manual impressa circula solta, e sem ela ninguém sabe de onde

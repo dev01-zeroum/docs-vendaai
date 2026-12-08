@@ -234,6 +234,26 @@ body {
   display: none;
 }
 
+/* Botão de tema na navbar também no celular, como no desktop. O Docusaurus
+ * o esconde abaixo de 997px e o repete no topo do menu lateral; aqui ele
+ * volta para a navbar e sai do menu, para não aparecer duas vezes. */
+@media (max-width: 996px) {
+  .navbar__items--right [class*='colorModeToggle'] {
+    display: block;
+    margin-left: 0.35rem;
+  }
+
+  /* No celular o Docusaurus fixa a busca na borda direita (absolute),
+   * por cima do botão: de volta ao fluxo, os dois ficam lado a lado. */
+  .navbar__items--right [class*='navbarSearchContainer'] {
+    position: static;
+  }
+
+  .navbar-sidebar__brand > [class*='toggle_'] {
+    display: none;
+  }
+}
+
 /* ============================================================
  * BUSCA — caixa centralizada no topo, visual minimalista
  * ------------------------------------------------------------
@@ -877,101 +897,64 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
 /* A sombra já troca sozinha via --vendaai-print-shadow */
 
 /* ============================================================
- * FOOTER (custom, swizzle @theme/Footer) — 3 colunas, compacto
- * Colunas centralizadas, ícones SVG, links todos no mesmo peso,
- * divisória + copyright discreto.
+ * FOOTER (custom, swizzle @theme/Footer) — uma linha, minimalista
+ * Copyright à esquerda, links em texto à direita; empilha no mobile.
  * ============================================================ */
 .footer-x {
   border-top: 1px solid var(--vendaai-border);
-  background-color: var(--vendaai-surface-elevated);
-  padding: 1rem 1.5rem 0.7rem;
+  padding: 0.85rem 1.5rem;
 }
 
 .footer-x__inner {
   max-width: 1140px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-/* Cada coluna centralizada dentro da própria célula */
-.footer-x__col {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  text-align: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
 }
 
-.footer-x__ico {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.footer-x__col-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0 0 0.5rem;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--vendaai-text);
-}
-
-.footer-x__col-title .footer-x__ico {
-  width: 17px;
-  height: 17px;
-  color: var(--vendaai-accent);
-}
-
-.footer-x__list {
-  list-style: none;
+.footer-x__copyright {
   margin: 0;
-  padding: 0;
+  font-size: 0.78rem;
+  color: var(--vendaai-text-muted);
+}
+
+.footer-x__links {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.42rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
 }
 
 .footer-x__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
   color: var(--vendaai-text-muted) !important;
-  font-size: 0.88rem;
-  line-height: 1.2;
+  font-size: 0.78rem;
   text-decoration: none !important;
   transition: color 0.15s ease;
+}
+
+.footer-x__ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 .footer-x__link:hover {
   color: var(--vendaai-accent) !important;
 }
 
-/* Divisória sutil + copyright discreto */
-.footer-x__bottom {
-  max-width: 1140px;
-  margin: 0.7rem auto 0;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--vendaai-border);
-  text-align: center;
-}
-
-.footer-x__copyright {
-  margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.6;
-  color: var(--vendaai-text-muted);
-  opacity: 0.75;
-}
-
 @media (max-width: 640px) {
   .footer-x__inner {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .footer-x__links {
+    justify-content: center;
   }
 }
 
@@ -2367,33 +2350,20 @@ button[class*='collapseSidebarButton']::before {
     display: none !important;
   }
 
-  /* ----- Rede de segurança -----
-   * O tema já chega em 'light' aqui: o clientModules/impressaoClara.js
-   * troca o data-theme antes de imprimir. Estes tokens só cobrem o caso
-   * de o JS não rodar — sem eles, o texto sairia quase branco no papel. */
-  [data-theme='dark'] {
-    --ifm-background-color: #ffffff;
-    --ifm-background-surface-color: #ffffff;
-    --ifm-font-color-base: #1f2937;
-    --vendaai-surface: #ffffff;
-    --vendaai-surface-elevated: #ffffff;
-    --vendaai-border: #d4d4d8;
-    --vendaai-text-strong: #111827;
-    --vendaai-text: #1f2937;
-    --vendaai-text-muted: #52525b;
-    --vendaai-accent: #1c5f7d;
-    --vendaai-green-strong: #15803d;
-    --vendaai-print-shadow: none;
-  }
-
+  /* ----- Mesmo tema da tela -----
+   * O PDF sai no tema em uso (claro ou escuro). Para o fundo escuro
+   * sair, o navegador precisa imprimir cores de fundo: o
+   * print-color-adjust herda para a página inteira. */
   html,
   body {
-    background: #ffffff !important;
+    background: var(--ifm-background-color) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  /* Desfaz o rebaixamento de brilho que existe só para a tela. */
-  [data-theme='dark'] .theme-doc-markdown img {
-    filter: none;
+  :root,
+  [data-theme='dark'] {
+    --vendaai-print-shadow: none;
   }
 
   /* ----- A folha inteira para o conteúdo (a margem vem do @page) ----- */
@@ -2466,9 +2436,8 @@ button[class*='collapseSidebarButton']::before {
   }
 
   /* ----- Caixas em contorno, não em chapada -----
-   * O navegador não imprime fundo por padrão: um card que dependesse só
-   * do background viraria texto solto. Com contorno cada bloco continua
-   * lendo como bloco — e sem gastar tinta. */
+   * Com contorno cada bloco continua lendo como bloco, sem chapar
+   * tinta nos cards. */
   .doc-header__objetivo,
   .lista-card,
   .link-card,
@@ -2543,16 +2512,35 @@ button[class*='collapseSidebarButton']::before {
     widows: 3;
   }
 
-  /* Margem zero no @page e margem por dentro do body: sem espaço na
-   * borda do papel, o navegador não tem onde desenhar o cabeçalho
-   * automático (data, título, URL, número da página) — que é o que
-   * aparecia no canto superior esquerdo. */
+  /* ----- Margem da folha -----
+   * A margem fica no @page, e não no body: assim ela se repete em todas
+   * as folhas (com padding no body, da 2ª em diante o conteúdo colava no
+   * topo). Definir uma caixa de margem (o número da página) faz o Chrome
+   * deixar de desenhar o cabeçalho automático dele (data, título, URL).
+   * No tema escuro a folha usa a página nomeada "escura", que pinta
+   * também a margem, para não sobrar moldura branca. */
   @page {
-    margin: 0;
+    margin: 14mm 14mm 16mm;
+
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font-size: 8pt;
+      color: #6b7280;
+    }
   }
 
-  body {
-    padding: 16mm 14mm;
+  @page escura {
+    background: #1b1b1d;
+
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font-size: 8pt;
+      color: #9a9aa1;
+    }
+  }
+
+  [data-theme='dark'] body {
+    page: escura;
   }
 }
 

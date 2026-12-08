@@ -87,7 +87,6 @@ module.exports = {
 
   clientModules: [
     require.resolve('./src/clientModules/imageZoom.js'),
-    require.resolve('./src/clientModules/impressaoClara.js'),
     require.resolve('./src/clientModules/transicaoTema.js'),
   ],
 
@@ -159,11 +158,11 @@ module.exports = {
       },
       items: [
         {
-          href: 'https://vendaai.com.br',
+          href: 'https://itzeroum.com.br/',
           label: 'Site Oficial',
           position: 'right',
           className: 'navbar-cta',
-          'aria-label': 'Site oficial VendaAI (abre em nova aba)',
+          'aria-label': 'Site oficial ZEROUM (abre em nova aba)',
         },
         // Caixa de busca no canto superior direito.
         {type: 'search', position: 'right'},
