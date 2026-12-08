@@ -126,16 +126,12 @@ Para mudar um formulário que já existe: Formulários > **Ações > Editar**. �
 - **Prazo na mensagem final.** Se mudar o SLA, mude também a mensagem do formulário e a descrição do assunto.
 - **Teste antes de salvar**, percorrendo todos os botões na prévia.
 
-Editar um formulário com atendimentos no meio é seguro: quem estava num passo excluído vai direto para a equipe. Solicitante que parou no meio e não respondeu pelo tempo das configurações (padrão: 24 horas) tem o atendimento encerrado sozinho.
+Editar um formulário com atendimentos no meio é seguro: quem estava num passo excluído vai direto para a equipe. Solicitante que parou no meio e não respondeu pelo tempo definido em Configurações > aba Chamados (padrão: 24 horas) tem o atendimento encerrado sozinho.
 
 ## Dúvidas frequentes
 
-**Todo assunto precisa de formulário?** Não. Sem formulário, o atendimento vai direto para a equipe.
-
-**O formulário escolhe a equipe?** Não. Quem decide a fila é o departamento do [assunto](./assuntos).
+**O formulário escolhe a equipe?** Não. Quem decide a fila é o departamento do [assunto](./cadastros#setores-e-assuntos).
 
 **Posso fazer um formulário só para alguns clientes?** Não pelo formulário. Quem vê o setor é o **Vale para** do tipo de atendimento.
 
 **Onde a equipe vê as respostas?** Na conversa do chamado, em ordem, junto com os anexos.
-
-**O formulário conta no prazo?** Não. O SLA começa quando o assistente passa o atendimento para a equipe.

@@ -108,25 +108,11 @@ module.exports = {
       className: 'sidebar-produto sidebar-produto--zumdesk',
       link: {type: 'doc', id: 'zumdesk/index'},
       items: [
-        {type: 'doc', id: 'zumdesk/acesso', label: 'Acessando o Zumdesk'},
-        {type: 'doc', id: 'zumdesk/abrir-atendimento', label: 'Abrir um atendimento'},
-        {type: 'doc', id: 'zumdesk/acompanhar-e-avaliar', label: 'Acompanhar e avaliar'},
+        {type: 'doc', id: 'zumdesk/abrir-e-acompanhar', label: 'Abrir e acompanhar'},
         {type: 'doc', id: 'zumdesk/atender', label: 'Atender chamados'},
-        {
-          type: 'doc',
-          id: 'zumdesk/pessoas-e-departamentos',
-          label: 'Pessoas e departamentos',
-        },
-        {type: 'doc', id: 'zumdesk/assuntos', label: 'Setores e assuntos'},
+        {type: 'doc', id: 'zumdesk/cadastros', label: 'Cadastros'},
         {type: 'doc', id: 'zumdesk/formularios', label: 'Formulários do assistente'},
         {type: 'doc', id: 'zumdesk/sla', label: 'SLA'},
-        {
-          type: 'doc',
-          id: 'zumdesk/respostas-e-avaliacoes',
-          label: 'Respostas e avaliações',
-        },
-        {type: 'doc', id: 'zumdesk/dashboard-e-quadros', label: 'Dashboard e quadros'},
-        {type: 'doc', id: 'zumdesk/consulta-rapida', label: 'Consulta rápida'},
       ],
     },
     {

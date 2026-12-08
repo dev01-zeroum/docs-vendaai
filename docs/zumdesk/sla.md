@@ -85,7 +85,7 @@ Por fim, **Salvar**. Para sair sem gravar, **Cancelar**.
 
 ## Pausar o prazo
 
-Quem decide se o prazo pausa é o campo **Vale para status** de cada meta. Um uso comum é contar só em **Aguardando Atendimento** e **Em Atendimento**: assim o relógio para enquanto a equipe espera o solicitante (**Aguardando Solicitante**) ou outra área (**Aguardando terceiros**).
+Quem decide se o prazo pausa é o campo **Vale para status** de cada meta. Um uso comum é marcar só os status em que o chamado está com a equipe: assim o relógio para enquanto a equipe espera o solicitante ou outra área.
 
 ## Onde o prazo aparece
 
@@ -94,7 +94,7 @@ Quem decide se o prazo pausa é o campo **Vale para status** de cada meta. Um us
 
 :::warning Mudou o prazo?
 
-Mude também a descrição do [assunto](./assuntos) e a mensagem do [formulário](./formularios), que mostram o prazo ao solicitante.
+Mude também a descrição do [assunto](./cadastros#setores-e-assuntos) e a mensagem do [formulário](./formularios), que mostram o prazo ao solicitante.
 
 :::
 
@@ -102,6 +102,6 @@ Mude também a descrição do [assunto](./assuntos) e a mensagem do [formulário
 
 Quando mais de um SLA serve para o mesmo chamado, vale o que tem **mais condições preenchidas**. No empate, vence a condição mais forte, nesta ordem: **Empresa**, **Tipo de problema**, **Departamento** e **Tipo de atendimento**.
 
-- Um cliente com contrato especial ganha prazo próprio com um SLA que tenha a [empresa](./pessoas-e-departamentos#empresas-agrupar-clientes) dele em **Onde vale**.
+- Um cliente com contrato especial ganha prazo próprio com um SLA que tenha a [empresa](./cadastros#empresas-agrupar-clientes) dele em **Onde vale**.
 - Chamado sem nenhum SLA fica **sem prazo**.
 - Chamado finalizado guarda o SLA que valia no encerramento.
