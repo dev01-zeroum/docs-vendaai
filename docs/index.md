@@ -4,7 +4,7 @@ slug: /vendaai
 hide_title: true
 hide_table_of_contents: true
 pagination_prev: null
-description: 'VendaAI: atualizações, manual de uso e canais de atendimento do portal de vendas B2B e B2C da ZEROUM.'
+description: 'VendaAI: atualizações e manual de uso do portal de vendas B2B e B2C da ZEROUM.'
 ---
 
 import ProdutoInicio from '@site/src/components/produtos/ProdutoInicio';
@@ -33,16 +33,22 @@ import EDICOES from '@site/src/edicoes';
         {label: 'Clientes', to: '/manual/clientes'},
       ],
     },
-    {
-      icon: 'support',
-      titulo: 'Fale Conosco',
-      desc: 'Suporte, sugestões de melhoria e contato com o comercial.',
-      to: '/fale-conosco/duvidas',
-      links: [
-        {label: 'Suporte e dúvidas de uso', to: '/fale-conosco/duvidas'},
-        {label: 'Sugestões', to: '/fale-conosco/sugestoes'},
-        {label: 'Comercial', to: '/fale-conosco/comercial'},
-      ],
-    },
   ]}
+  sobre={{
+    eyebrow: 'Sobre o VendaAI',
+    titulo: 'Tudo da venda num lugar só',
+    texto: 'Portal B2B e B2C para representantes, distribuidores, vendedores e clientes. Do catálogo ao pedido, com CRM, agenda e indicadores, também pelo celular.',
+    to: '/manual/sobreovendaai',
+    ctaLabel: 'Conhecer o VendaAI',
+    itens: [
+      {icon: 'chart', titulo: 'Dashboard', to: '/manual/dashboard'},
+      {icon: 'kanban', titulo: 'Negócios (CRM)', to: '/manual/negocios'},
+      {icon: 'calendar', titulo: 'Agenda', to: '/manual/agenda'},
+      {icon: 'book', titulo: 'Catálogo', to: '/manual/catalogo'},
+      {icon: 'users', titulo: 'Clientes', to: '/manual/clientes'},
+      {icon: 'cart', titulo: 'Vendas', to: '/manual/vendas'},
+      {icon: 'clipboard', titulo: 'Análise de Pedidos', to: '/manual/analisepedidos'},
+      {icon: 'search', titulo: 'Consultas', to: '/manual/consultas'},
+    ],
+  }}
 />

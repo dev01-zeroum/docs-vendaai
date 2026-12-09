@@ -1,0 +1,496 @@
+/* ============================================================
+ * FALE CONOSCO (src/components/fale-conosco/FaleConosco.jsx)
+ * ------------------------------------------------------------
+ * Suporte, Sugestões e Comercial. Cores sólidas da marca (ciano e
+ * roxo do logo), sem degradê. Movimento leve e desligado com
+ * prefers-reduced-motion (fim do arquivo).
+ * ============================================================ */
+
+.fc-degrade {
+  color: var(--vendaai-accent-cyan);
+}
+[data-theme='light'] .fc-degrade {
+  color: var(--vendaai-accent);
+}
+
+/* ----- Abertura ----- */
+.fc-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 1rem;
+  padding: 3.25rem 1.5rem 2.75rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 20px;
+  text-align: center;
+  background-color: var(--vendaai-surface);
+}
+
+.fc-hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--vendaai-tint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vendaai-accent);
+}
+.fc-hero__titulo {
+  max-width: 760px;
+  margin: 0 auto 1rem !important;
+  font-size: clamp(2rem, 4.2vw, 3rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em;
+  color: var(--vendaai-text-strong);
+}
+.fc-hero__lead {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--vendaai-text-muted);
+}
+.fc-hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.fc-hero__eyebrow,
+.fc-hero__titulo,
+.fc-hero__lead,
+.fc-hero__acoes {
+  animation: fc-sobe 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.fc-hero__titulo {
+  animation-delay: 0.08s;
+}
+.fc-hero__lead {
+  animation-delay: 0.16s;
+}
+.fc-hero__acoes {
+  animation-delay: 0.24s;
+}
+
+/* ----- Botões ----- */
+.fc-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #0a1a2e !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.fc-botao:hover {
+  transform: translateY(-2px);
+  background: var(--ifm-color-primary-dark);
+}
+.fc-botao__seta {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+.fc-botao:hover .fc-botao__seta {
+  transform: translateX(3px);
+}
+.fc-botao--secundario {
+  background: var(--vendaai-surface-elevated);
+  border-color: var(--vendaai-border);
+  color: var(--vendaai-text-strong) !important;
+  box-shadow: none;
+}
+.fc-botao--secundario:hover {
+  border-color: var(--vendaai-accent);
+  box-shadow: none;
+}
+
+/* ----- Status do atendimento ----- */
+.fc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 999px;
+  background: var(--vendaai-surface-elevated);
+  font-size: 0.92rem;
+  color: var(--vendaai-text);
+  text-align: left;
+}
+.fc-status__ponto {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vendaai-text-muted);
+}
+.fc-status--aberto {
+  border-color: color-mix(in srgb, var(--vendaai-green) 45%, transparent);
+  background: var(--vendaai-green-soft);
+}
+.fc-status--aberto .fc-status__ponto {
+  background: var(--vendaai-green);
+}
+.fc-status--aberto .fc-status__ponto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--vendaai-green);
+  animation: fc-pulso 1.8s ease-out infinite;
+}
+.fc-status--fechado .fc-status__ponto {
+  background: #f59e0b;
+}
+
+/* ----- Cards de canal ----- */
+.fc-canais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.1rem;
+}
+.fc-canal {
+  --fc-cor: var(--vendaai-accent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.5rem 1.4rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 16px;
+  background: var(--vendaai-surface);
+  color: inherit !important;
+  text-decoration: none !important;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.fc-canal:hover {
+  transform: translateY(-4px);
+  border-color: var(--vendaai-text-muted);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.6);
+}
+.fc-canal__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1.1rem;
+  border-radius: 14px;
+  background: var(--vendaai-tint);
+  color: var(--vendaai-accent);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fc-canal:hover .fc-canal__icone {
+  transform: scale(1.08) rotate(-4deg);
+}
+.fc-canal__selo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fc-cor) 18%, transparent);
+  color: var(--fc-cor);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fc-canal__titulo {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  color: var(--vendaai-text-strong);
+}
+.fc-canal__desc {
+  flex: 1;
+  margin: 0 0 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--vendaai-text-muted);
+}
+.fc-canal__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--fc-cor);
+}
+.fc-canal__cta svg {
+  transition: transform 0.2s ease;
+}
+.fc-canal:hover .fc-canal__cta svg {
+  transform: translateX(4px);
+}
+
+/* ----- Atalho para os manuais ----- */
+.fc-ajuda {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.8rem;
+}
+.fc-ajuda__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 12px;
+  background: var(--vendaai-surface);
+  color: inherit !important;
+  text-decoration: none !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.fc-ajuda__item:hover {
+  transform: translateY(-3px);
+  border-color: var(--vendaai-text-muted);
+}
+.fc-ajuda__tipo {
+  font-size: 0.82rem;
+  color: var(--vendaai-text-muted);
+}
+.fc-ajuda__abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--vendaai-accent);
+}
+
+/* ----- Vitrine de produtos (comercial) ----- */
+.fc-vitrine {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.1rem;
+}
+.fc-produto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.4rem 1.4rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 16px;
+  background: var(--vendaai-surface);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.fc-produto:hover {
+  transform: translateY(-4px);
+  border-color: var(--vendaai-text-muted);
+}
+.fc-produto__topo {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 1rem;
+}
+.fc-produto__tipo {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vendaai-text-muted);
+}
+.fc-produto__desc {
+  flex: 1;
+  margin: 0 0 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--vendaai-text-muted);
+}
+.fc-produto__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+.fc-produto__quero {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #0a1a2e !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: gap 0.2s ease;
+}
+.fc-produto__quero:hover {
+  gap: 0.6rem;
+}
+.fc-produto__doc {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vendaai-text-muted) !important;
+}
+.fc-produto__doc:hover {
+  color: var(--vendaai-text-strong) !important;
+}
+
+/* ----- Indicação ----- */
+.fc-indique {
+  margin: 3.5rem 0;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 16px;
+  background: var(--vendaai-surface);
+  scroll-margin-top: 5rem;
+}
+.fc-indique__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.fc-indique__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--vendaai-accent-purple) 20%, transparent);
+  color: var(--vendaai-accent-purple);
+  animation: fc-boia 4s ease-in-out infinite;
+}
+.fc-indique__eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vendaai-accent);
+}
+.fc-indique__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.fc-indique__desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--vendaai-text-muted);
+}
+
+/* ----- Faixa final ----- */
+.fc-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 3.5rem 0 2.5rem;
+  padding: 3rem 1.5rem;
+  border-radius: 20px;
+  text-align: center;
+  background: var(--vendaai-tint);
+  border: 1px solid var(--vendaai-border);
+}
+.fc-cta__titulo {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+.fc-cta__desc {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--vendaai-text-muted);
+}
+
+.fc-secao .fluxo {
+  margin-top: 0.5rem;
+}
+
+/* ----- Animações ----- */
+@keyframes fc-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes fc-boia {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes fc-pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* ----- Celular ----- */
+@media (max-width: 768px) {
+  .fc-hero {
+    padding: 2.5rem 1.1rem 2.2rem;
+    border-radius: 16px;
+  }
+  .fc-indique__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 1.6rem 1.2rem;
+  }
+  .fc-status {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-hero__eyebrow,
+  .fc-hero__titulo,
+  .fc-hero__lead,
+  .fc-hero__acoes,
+  .fc-status__ponto::after,
+  .fc-indique__icone {
+    animation: none !important;
+  }
+}
+
+/* O texto do botão não herda a cor de link do markdown (e-mail na faixa final). */
+.fc-botao > span {
+  color: inherit !important;
+}
+
+.fc-centro {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Prévia do Fale Conosco na Página Inicial. */
+.zx-fale {
+  margin-top: 3.5rem;
+}
+.zx-fale .page-section__header .fc-status {
+  margin-top: 1rem;
+}

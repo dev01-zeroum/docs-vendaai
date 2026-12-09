@@ -24,9 +24,9 @@ export default function ServicosCards() {
     <section className="page-section">
       <header className="page-section__header">
         <p className="page-section__eyebrow">Como podemos ajudar</p>
-        <h2 className="page-section__title">O que o nosso comercial entrega</h2>
+        <h2 className="page-section__title">Além dos produtos</h2>
         <p className="page-section__lead">
-          Estamos à disposição pra orientar sobre as evoluções do VendaAI e propor o
+          Estamos à disposição pra orientar sobre as evoluções dos produtos e propor o
           melhor caminho pro seu cenário.
         </p>
       </header>

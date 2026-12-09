@@ -33,28 +33,16 @@ module.exports = {
           label: 'Atualizações',
           link: {type: 'doc', id: 'boletim/index'},
           items: [
-            // A edição vigente leva a etiqueta "atual" no menu (estilo em
-            // custom.css). Ao publicar uma edição nova, mova a className para
-            // ela — é o mesmo cuidado que o `novo: true` do EdicoesGrid.jsx.
+            // Da mais nova para a mais antiga, como os cards do EdicoesGrid.
+            // A edição vigente (a primeira) leva a etiqueta "atual" no menu
+            // (estilo em custom.css). Ao publicar uma edição nova, acrescente-a
+            // no topo e mova a className para ela, junto com o `novo: true`
+            // de src/edicoes.js.
             {
               type: 'doc',
-              id: 'boletim/atualizacoes-01-2025',
-              label: 'Atualizações - Jan/25',
-            },
-            {
-              type: 'doc',
-              id: 'boletim/atualizacoes-06-2025',
-              label: 'Atualizações - Jun/25',
-            },
-            {
-              type: 'doc',
-              id: 'boletim/atualizacoes-01-2026',
-              label: 'Atualizações - Jan/26',
-            },
-            {
-              type: 'doc',
-              id: 'boletim/atualizacoes-06-2026',
-              label: 'Atualizações - Jun/26',
+              id: 'boletim/atualizacoes-08-2026',
+              label: 'Atualizações - Ago/26',
+              className: 'sidebar-edicao-atual',
             },
             {
               type: 'doc',
@@ -63,9 +51,23 @@ module.exports = {
             },
             {
               type: 'doc',
-              id: 'boletim/atualizacoes-08-2026',
-              label: 'Atualizações - Ago/26',
-              className: 'sidebar-edicao-atual',
+              id: 'boletim/atualizacoes-06-2026',
+              label: 'Atualizações - Jun/26',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-01-2026',
+              label: 'Atualizações - Jan/26',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-06-2025',
+              label: 'Atualizações - Jun/25',
+            },
+            {
+              type: 'doc',
+              id: 'boletim/atualizacoes-01-2025',
+              label: 'Atualizações - Jan/25',
             },
           ],
         },
@@ -90,15 +92,6 @@ module.exports = {
             {type: 'doc', id: 'manual/analisepedidos', label: 'Análise de Pedidos'},
             {type: 'doc', id: 'manual/consultas', label: 'Consultas'},
             {type: 'doc', id: 'manual/registros', label: 'Registros'},
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Fale Conosco',
-          items: [
-            {type: 'doc', id: 'fale-conosco/duvidas', label: 'Suporte e Dúvidas de Uso'},
-            {type: 'doc', id: 'fale-conosco/sugestoes', label: 'Sugestões'},
-            {type: 'doc', id: 'fale-conosco/comercial', label: 'Comercial'},
           ],
         },
       ],
@@ -163,6 +156,21 @@ module.exports = {
       id: 'seubi/index',
       label: 'SeuBI',
       className: 'sidebar-produto sidebar-produto--seubi',
+    },
+    // Contato vale para todos os produtos: fica fora deles, depois de uma
+    // linha (custom.css, .sidebar-divisor). Clicar abre o Suporte (com as
+    // sugestões no fim), que é o que o cliente mais procura; o Comercial fica dentro.
+    {
+      type: 'html',
+      value: '<span aria-hidden="true"></span>',
+      defaultStyle: false,
+      className: 'sidebar-divisor',
+    },
+    {
+      type: 'category',
+      label: 'Fale Conosco',
+      link: {type: 'doc', id: 'fale-conosco/duvidas'},
+      items: [{type: 'doc', id: 'fale-conosco/comercial', label: 'Comercial'}],
     },
   ],
 

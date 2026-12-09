@@ -13,7 +13,7 @@ import ProdutoLogo from '@site/src/components/produtos/ProdutoLogo';
 // ============================================================
 export default function BoasVindas({produto: p, titulo, resumo, imprimir, children}) {
   return (
-    <header className="zx-bv">
+    <header className={`zx-bv zx-bv--${p.id}`}>
       {imprimir && (
         <div className="zx-bv__imprimir">
           <BotaoImprimir />

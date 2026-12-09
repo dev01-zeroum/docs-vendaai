@@ -33,7 +33,7 @@ O **Boletim** é o site de documentação pública do **VendaAI** (plataforma de
 
 - **Atualizações (boletins):** o que mudou na plataforma a cada edição (Jan/25, Jun/25, Jan/26, Jun/26...).
 - **Manual:** como usar cada módulo do VendaAI (Dashboard, Negócios/CRM, Agenda, Catálogo, Clientes, Vendas, etc).
-- **Fale Conosco:** canais de suporte, sugestões e comercial.
+- **Fale Conosco:** suporte (com sugestões no fim) e comercial.
 
 Tecnicamente:
 
@@ -113,7 +113,6 @@ docs-boletim/
 │   │   └── registros.md
 │   └── fale-conosco/           # Canais de contato
 │       ├── duvidas.md
-│       ├── sugestoes.md
 │       └── comercial.md
 │
 ├── src/
@@ -123,7 +122,6 @@ docs-boletim/
 │   │   ├── landing/            # Componentes da home (Hero, EdicoesGrid, TiposMelhorias)
 │   │   ├── comercial/          # Cards da página comercial
 │   │   ├── suporte/            # Bloco de horário de atendimento
-│   │   ├── sugestoes/          # Blocos da página de sugestões
 │   │   └── shared/             # Reutilizáveis (CtaCard, ContatoCard, LinksGrid, ...)
 │   └── css/
 │       └── custom.css          # Tema, cores e estilos globais

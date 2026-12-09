@@ -70,6 +70,7 @@ module.exports = {
             require.resolve('./src/css/custom.css'),
             require.resolve('./src/css/produtos.css'),
             require.resolve('./src/css/movimento.css'),
+            require.resolve('./src/css/fale-conosco.css'),
           ],
         },
         sitemap: {

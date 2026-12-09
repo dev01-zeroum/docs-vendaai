@@ -21,5 +21,5 @@ import CtaCard from '@site/src/components/shared/CtaCard';
   titulo="Tem uma ideia para o VendaAI?"
   desc="Sua sugestão pode entrar nas próximas edições. A gente lê e prioriza as ideias mais pedidas."
   ctaLabel="Enviar sugestão"
-  ctaTo="/fale-conosco/sugestoes"
+  ctaTo="/fale-conosco/duvidas#sugestoes"
 />

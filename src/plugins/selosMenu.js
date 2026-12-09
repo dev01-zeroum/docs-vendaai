@@ -7,6 +7,9 @@
 // O resultado vai para o globalData (permalink → selo) e o swizzle
 // de @theme/DocSidebarItem/Link põe uma classe no item do menu.
 //
+// Página com `sem_selo: true` no front matter nunca ganha selo (ex.: a
+// Página Inicial, que é a porta de entrada e não uma novidade).
+//
 // Commits `style:` e `chore:` não contam: formatação e ajuste visual
 // não são novidade para quem lê. O deploy faz checkout com
 // fetch-depth: 0, então o histórico está completo no CI.
@@ -61,6 +64,7 @@ module.exports = function selosMenu(context) {
       const docs = allContent['docusaurus-plugin-content-docs']?.default;
       for (const versao of docs?.loadedVersions ?? []) {
         for (const doc of versao.docs) {
+          if (doc.frontMatter.sem_selo) continue;
           // doc.source vem como "@site/docs/...", o mesmo caminho do git.
           const h = historico[doc.source.replace(/^@site\//, '')];
           if (!h) continue;

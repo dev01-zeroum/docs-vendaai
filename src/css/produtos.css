@@ -225,7 +225,9 @@
  * escurecimento que o custom.css aplica às imagens das páginas. */
 .theme-doc-markdown .zx-home img,
 .theme-doc-markdown .zx-sobre img,
-.theme-doc-markdown .zx-inicio img {
+.theme-doc-markdown .zx-inicio img,
+.theme-doc-markdown .fc-produto img,
+.theme-doc-markdown .fc-ajuda img {
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -238,7 +240,9 @@
   margin: 0 auto 1.25rem;
 }
 [data-theme='dark'] .theme-doc-markdown .zx-home .produto-icone--dosan img,
-[data-theme='dark'] .theme-doc-markdown .zx-sobre .produto-icone--dosan img {
+[data-theme='dark'] .theme-doc-markdown .zx-sobre .produto-icone--dosan img,
+[data-theme='dark'] .theme-doc-markdown .fc-produto .produto-icone--dosan img,
+[data-theme='dark'] .theme-doc-markdown .fc-ajuda .produto-icone--dosan img {
   filter: invert(1) hue-rotate(180deg);
 }
 
@@ -396,7 +400,9 @@ html.trocando-tema *::after {
  * tingidos com a cor do produto (--zx-c1/--zx-c2). */
 .zx-inicio__areas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* Uma coluna por área, quantas houver. */
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: 1.1rem;
 }
 .zx-area {
@@ -448,7 +454,6 @@ html.trocando-tema *::after {
   flex-direction: column;
   gap: 0.15rem;
   padding: 0.65rem 0.8rem;
-  border-left: 3px solid var(--zx-c1);
   border-radius: 10px;
   background: color-mix(in srgb, var(--zx-c1) 9%, transparent);
   text-decoration: none !important;
@@ -510,52 +515,57 @@ html.trocando-tema *::after {
 }
 @media (max-width: 996px) {
   .zx-inicio__areas {
+    grid-auto-flow: row;
     grid-template-columns: 1fr;
   }
 }
 
 /* ---------- Boas-vindas da home de cada produto (BoasVindas.jsx) ----------
- * Sem caixa e centralizado. Atrás, um brilho na cor do produto e uma
- * trama de pontos que some nas bordas; o texto entra em cascata. */
+ * Centralizado, sobre um fundo sólido na cor do logo de cada produto
+ * (--zx-brilho, abaixo), sem degradê; o texto entra em cascata. */
 .zx-bv {
+  --zx-brilho: var(--zx-c1);
+  --zx-brilho-forca: 14%;
   position: relative;
   isolation: isolate;
   margin: 0 0 2rem;
   padding: 2.5rem 1rem 2.25rem;
   text-align: center;
 }
-.zx-bv::before,
-.zx-bv::after {
+.zx-bv--vendaai {
+  --zx-brilho: #7cbffe;
+  --zx-brilho-forca: 14%;
+}
+.zx-bv--zumdesk {
+  --zx-brilho: #2c86f2;
+  --zx-brilho-forca: 18%;
+}
+.zx-bv--seubi {
+  --zx-brilho: #8f8df7;
+  --zx-brilho-forca: 16%;
+}
+/* Azul-marinho do logo: no escuro precisa de mais força para aparecer. */
+.zx-bv--dosan {
+  --zx-brilho: #0a4f7a;
+  --zx-brilho-forca: 55%;
+}
+[data-theme='light'] .zx-bv--dosan {
+  --zx-brilho-forca: 16%;
+}
+.zx-bv::before {
   content: '';
   position: absolute;
   z-index: -1;
+  inset: 0;
+  border-radius: 20px;
   pointer-events: none;
-}
-.zx-bv::before {
-  inset: -1rem -2rem 0;
-  background: radial-gradient(
-    ellipse 55% 60% at 50% 38%,
-    color-mix(in srgb, var(--zx-c1) 22%, transparent),
-    transparent 72%
-  );
+  background: color-mix(in srgb, var(--zx-brilho) var(--zx-brilho-forca), transparent);
   animation: bv-brilho 1.6s ease backwards;
-}
-.zx-bv::after {
-  inset: 0 -2rem;
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in srgb, var(--zx-c1) 45%, transparent) 1px,
-    transparent 0
-  );
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 50% 55% at 50% 40%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse 50% 55% at 50% 40%, #000, transparent 75%);
-  opacity: 0.55;
 }
 .zx-bv__imprimir {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 0.75rem;
+  right: 0.75rem;
 }
 .zx-bv__imprimir .botao-imprimir {
   margin-top: 0;
@@ -694,5 +704,101 @@ html.trocando-tema *::after {
   }
   .zx-bv {
     padding: 0 0 1rem;
+  }
+}
+
+/* ---------- Prévia do "Sobre" na home do produto (ProdutoInicio, `sobre`) ----------
+ * Resumo à esquerda e as áreas do produto como atalhos à direita. */
+.zx-sobre-prev {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  padding: 2rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 16px;
+  background: var(--vendaai-surface);
+}
+.zx-sobre-prev__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vendaai-accent);
+}
+.zx-sobre-prev__titulo {
+  margin: 0 0 0.6rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.015em;
+  color: var(--vendaai-text-strong);
+}
+.zx-sobre-prev__desc {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--vendaai-text-muted);
+}
+.zx-sobre-prev__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #0a1a2e !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: gap 0.2s ease;
+}
+.zx-sobre-prev__cta:hover {
+  gap: 0.65rem;
+}
+.zx-sobre-prev__itens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zx-sobre-prev__itens li {
+  margin: 0;
+}
+.zx-sobre-prev__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vendaai-text) !important;
+  text-decoration: none !important;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.zx-sobre-prev__item:hover {
+  border-color: var(--vendaai-text-muted);
+  transform: translateY(-2px);
+}
+.zx-sobre-prev__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--vendaai-tint);
+  color: var(--vendaai-accent);
+}
+@media (max-width: 996px) {
+  .zx-sobre-prev {
+    grid-template-columns: 1fr;
+    padding: 1.4rem;
   }
 }

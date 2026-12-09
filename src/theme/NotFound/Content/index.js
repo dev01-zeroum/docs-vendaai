@@ -18,7 +18,7 @@ const DESTINOS = [
   {
     icon: 'home',
     titulo: 'Página Inicial',
-    desc: 'Todas as edições das Atualizações ZEROUM, da mais recente à primeira.',
+    desc: 'Os produtos ZEROUM e a documentação de cada um.',
     href: '/',
   },
   {
@@ -29,14 +29,14 @@ const DESTINOS = [
   },
   {
     icon: 'support',
-    titulo: 'Suporte e dúvidas',
-    desc: 'Canais de atendimento para dúvidas de uso e habilitação de melhorias.',
+    titulo: 'Fale Conosco',
+    desc: 'Suporte, sugestões e canais de atendimento de todos os produtos.',
     href: '/fale-conosco/duvidas',
   },
   {
     icon: 'briefcase',
     titulo: 'Comercial',
-    desc: 'Contratação de recursos modulados, pacotes e propostas sob medida.',
+    desc: 'Contratação de produtos e recursos, pacotes sob medida e indicações.',
     href: '/fale-conosco/comercial',
   },
 ];

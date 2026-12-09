@@ -637,6 +637,13 @@ a.pagination-nav__link--next:hover .pagination-nav__label::after {
   border-bottom: 1px solid var(--vendaai-border);
 }
 
+/* Linha antes do Fale Conosco (item html vazio do sidebars.js): só a
+ * borda de baixo da regra acima, sem o respiro do link. */
+.theme-doc-sidebar-menu > .sidebar-divisor {
+  margin: 0.9rem 0.7rem 0;
+  padding: 0;
+}
+
 /* ----- Item ativo: barra à esquerda + fundo neutro -----
  * Sem cor de marca: o destaque vem do peso, do contraste do texto e
  * da barra — fica sóbrio e não compete com os links do conteúdo. */
@@ -2448,12 +2455,6 @@ button[class*='collapseSidebarButton']::before {
   .horario-bar {
     background: transparent !important;
     border: 1px solid var(--vendaai-border);
-  }
-
-  /* A barra de destaque destes dois é o que os identifica: preservar. */
-  .doc-header__objetivo,
-  .horario-bar {
-    border-left: 3px solid var(--vendaai-accent);
   }
 
   .selo {

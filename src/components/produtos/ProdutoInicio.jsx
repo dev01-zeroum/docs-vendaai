@@ -8,8 +8,10 @@ import produtos from '@site/src/produtos';
 // ProdutoInicio — a "home" de um produto
 // ------------------------------------------------------------
 // Boas-vindas com o logo animado e um card por área da
-// documentação (Atualizações, Manual, Fale Conosco...), cada um
-// com o link principal e atalhos para as páginas mais usadas.
+// documentação (Atualizações, Manual...), cada um
+// com o link principal e atalhos para as páginas mais usadas. Com
+// `sobre`, uma prévia da página Sobre: resumo, botão e as áreas do
+// produto como atalhos.
 // Cores do produto vêm de `cores` em src/produtos.js.
 //
 // Uso no .md (com `hide_title: true`):
@@ -22,7 +24,7 @@ import produtos from '@site/src/produtos';
 //     }]}
 //   />
 // ============================================================
-export default function ProdutoInicio({produto, resumo, areas = []}) {
+export default function ProdutoInicio({produto, resumo, areas = [], sobre}) {
   const p = produtos.find((x) => x.id === produto);
 
   return (
@@ -68,6 +70,34 @@ export default function ProdutoInicio({produto, resumo, areas = []}) {
           </article>
         ))}
       </section>
+
+      {sobre && (
+        <section className="zx-sobre-prev" aria-labelledby="zx-sobre-prev-titulo">
+          <div className="zx-sobre-prev__texto">
+            <p className="zx-sobre-prev__eyebrow">{sobre.eyebrow}</p>
+            <h2 className="zx-sobre-prev__titulo" id="zx-sobre-prev-titulo">
+              {sobre.titulo}
+            </h2>
+            <p className="zx-sobre-prev__desc">{sobre.texto}</p>
+            <Link to={sobre.to} className="zx-sobre-prev__cta">
+              {sobre.ctaLabel}
+              <Icon name="arrow" size={16} />
+            </Link>
+          </div>
+          <ul className="zx-sobre-prev__itens">
+            {sobre.itens.map((i) => (
+              <li key={i.to}>
+                <Link to={i.to} className="zx-sobre-prev__item">
+                  <span className="zx-sobre-prev__icone">
+                    <Icon name={i.icon} size={18} />
+                  </span>
+                  {i.titulo}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

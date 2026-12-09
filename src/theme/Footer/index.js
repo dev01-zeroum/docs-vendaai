@@ -63,7 +63,7 @@ const LINKS = [
   {icone: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/5511974384612'},
   {icone: 'email', label: 'E-mail', href: 'mailto:suporte@vendaai.com.br'},
   {icone: 'comercial', label: 'Comercial', to: '/fale-conosco/comercial'},
-  {icone: 'sugestoes', label: 'Sugestões', to: '/fale-conosco/sugestoes'},
+  {icone: 'sugestoes', label: 'Sugestões', to: '/fale-conosco/duvidas#sugestoes'},
   {
     icone: 'atualizacao',
     label: 'Última atualização',

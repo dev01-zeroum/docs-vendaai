@@ -1,28 +1,57 @@
 ---
 title: 'Comercial'
-description: 'Fale com a equipe comercial ZEROUM para contratar recursos, montar pacotes e tirar dúvidas sobre o VendaAI.'
+description: 'Fale com o comercial da ZEROUM: conheça VendaAI, SeuBI, Zumdesk e Dosan, contrate recursos ou indique uma empresa.'
 hide_table_of_contents: true
+hide_title: true
 ---
 
+import {FcHero, FcBotao, FcSecao, ProdutosVitrine, Indique, FcCta, mailto} from '@site/src/components/fale-conosco/FaleConosco';
 import ServicosCards from '@site/src/components/comercial/ServicosCards';
-import ContatoCard from '@site/src/components/shared/ContatoCard';
+import Fluxo from '@site/src/components/shared/Fluxo';
 import OutrosCanais from '@site/src/components/shared/OutrosCanais';
 
-# Comercial
+export const falar = mailto('contato@itzeroum.com.br', 'Quero falar com o comercial');
 
-Se você se interessou pelas melhorias, novas funcionalidades ou atualizações apresentadas nas **Atualizações ZEROUM** e deseja implementá-las em sua operação, **nosso time comercial está pronto pra ajudar**. Apresentamos os detalhes de cada recurso, opções de contratação e pacotes personalizados pro seu cenário.
+<FcHero
+  eyebrow="Comercial ZEROUM"
+  titulo="Tecnologia que faz a sua operação"
+  destaque="vender e entregar mais"
+  lead="Vendas, indicadores, atendimento e entregas, integrados ao seu ERP. Conte o seu cenário e a gente mostra o caminho."
+>
+  <FcBotao to={falar} icon="mail">Falar com o comercial</FcBotao>
+  <FcBotao to="#indique" secundario>Indicar uma empresa</FcBotao>
+</FcHero>
+
+<FcSecao
+  eyebrow="Produtos"
+  titulo="Escolha por onde começar"
+  lead="Cada produto resolve uma parte da operação e todos conversam entre si. Clique em “Quero conhecer” e o e-mail já sai com o assunto certo."
+>
+  <ProdutosVitrine />
+</FcSecao>
 
 <ServicosCards />
 
-<ContatoCard
-  eyebrow="Fale com a gente"
-  titulo="Equipe comercial ZEROUM"
-  role="Solicite sua melhoria!"
-  nome="Equipe comercial"
-  email="contato@itzeroum.com.br"
-  avatar="M"
-  ctaLabel="Enviar e-mail"
-/>
+<FcSecao eyebrow="Sem complicação" titulo="Como funciona">
+  <Fluxo
+    passos={[
+      {icone: 'chat', titulo: 'Conversa', texto: 'Você conta o cenário e o que quer resolver'},
+      {icone: 'gauge', titulo: 'Demonstração', texto: 'Mostramos o produto na prática'},
+      {icone: 'clipboard', titulo: 'Proposta', texto: 'Sob medida pro seu momento'},
+      {icone: 'check', titulo: 'Implantação', texto: 'Com acompanhamento da nossa equipe'},
+    ]}
+  />
+</FcSecao>
+
+<Indique />
+
+<FcCta
+  titulo="Vamos conversar?"
+  desc="Responda com calma: diga o que a sua empresa faz e o que quer melhorar. A equipe comercial retorna no horário de atendimento."
+>
+  <FcBotao to={falar} icon="mail">{'contato@itzeroum.com.br'}</FcBotao>
+  <FcBotao to="https://itzeroum.com.br/" icon="globe" secundario>Site oficial</FcBotao>
+</FcCta>
 
 <OutrosCanais
   titulo="Não é com o comercial?"
@@ -34,10 +63,10 @@ Se você se interessou pelas melhorias, novas funcionalidades ou atualizações 
       desc: 'Dúvidas de uso, configurações ou habilitação de melhorias padrão.',
     },
     {
-      to: '/fale-conosco/sugestoes',
-      icon: 'chat',
+      to: '/fale-conosco/duvidas#sugestoes',
+      icon: 'bulb',
       titulo: 'Sugestões',
-      desc: 'Tem uma ideia pro VendaAI? A gente lê tudo e prioriza as mais pedidas.',
+      desc: 'Tem uma ideia de melhoria? A gente lê tudo e prioriza as mais pedidas.',
     },
   ]}
 />

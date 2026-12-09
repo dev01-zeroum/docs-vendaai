@@ -5,6 +5,32 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Icon from '@site/src/components/shared/Icon';
 import ProdutoLogo from '@site/src/components/produtos/ProdutoLogo';
 import produtos from '@site/src/produtos';
+import {FcCanais, StatusAtendimento} from '@site/src/components/fale-conosco/FaleConosco';
+
+// Prévia do Fale Conosco no fim da home: os três caminhos de contato.
+const CONTATO = [
+  {
+    icon: 'support',
+    titulo: 'Suporte',
+    desc: 'Dúvida de uso, configuração ou algo que não está funcionando? Chamado, WhatsApp ou e-mail.',
+    ctaLabel: 'Falar com o suporte',
+    href: '/fale-conosco/duvidas',
+  },
+  {
+    icon: 'bulb',
+    titulo: 'Sugestões',
+    desc: 'Tem uma ideia de melhoria? A gente lê tudo e prioriza as mais pedidas.',
+    ctaLabel: 'Enviar sugestão',
+    href: '/fale-conosco/duvidas#sugestoes',
+  },
+  {
+    icon: 'briefcase',
+    titulo: 'Comercial',
+    desc: 'Pra contratar um produto, novos recursos ou indicar uma empresa.',
+    ctaLabel: 'Falar com o comercial',
+    href: '/fale-conosco/comercial',
+  },
+];
 
 // Conteúdo da página inicial (docs/home.mdx). Fica numa página de docs, e
 // não em src/pages, para ter o menu lateral com os produtos. As cores de
@@ -56,6 +82,17 @@ export default function HomeZeroum() {
             </div>
           </Link>
         ))}
+      </section>
+
+      <section className="page-section zx-fale" aria-labelledby="zx-fale-titulo">
+        <header className="page-section__header">
+          <p className="page-section__eyebrow">Fale Conosco</p>
+          <h2 className="page-section__title" id="zx-fale-titulo">
+            Precisa de ajuda?
+          </h2>
+          <StatusAtendimento />
+        </header>
+        <FcCanais canais={CONTATO} />
       </section>
 
       <p className="zx-dica">
