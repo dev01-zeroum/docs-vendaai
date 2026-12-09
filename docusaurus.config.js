@@ -69,6 +69,7 @@ module.exports = {
           customCss: [
             require.resolve('./src/css/custom.css'),
             require.resolve('./src/css/produtos.css'),
+            require.resolve('./src/css/movimento.css'),
           ],
         },
         sitemap: {
@@ -88,10 +89,15 @@ module.exports = {
   clientModules: [
     require.resolve('./src/clientModules/imageZoom.js'),
     require.resolve('./src/clientModules/transicaoTema.js'),
+    require.resolve('./src/clientModules/movimento.js'),
+    require.resolve('./src/clientModules/atalhos.js'),
   ],
 
   // Busca local: indexa em tempo de build e roda no navegador, sem
   // depender de serviço externo (Algolia e afins).
+  // Selos "Novo"/"Atualizado" no menu, pelas datas do git.
+  plugins: [require.resolve('./src/plugins/selosMenu.js')],
+
   themes: [
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),

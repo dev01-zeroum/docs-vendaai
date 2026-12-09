@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 
 // ============================================================
 // Icon — set de ícones SVG inline do site
@@ -312,7 +313,7 @@ export default function Icon({name, size = 22, className, style}) {
 
   return (
     <svg
-      className={className}
+      className={clsx('icone', `icone--${name}`, className)}
       style={style}
       width={size}
       height={size}

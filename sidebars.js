@@ -31,6 +31,7 @@ module.exports = {
         {
           type: 'category',
           label: 'Atualizações',
+          link: {type: 'doc', id: 'boletim/index'},
           items: [
             // A edição vigente leva a etiqueta "atual" no menu (estilo em
             // custom.css). Ao publicar uma edição nova, mova a className para

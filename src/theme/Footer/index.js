@@ -44,7 +44,7 @@ const ICONES = {
 function Icone({nome}) {
   return (
     <svg
-      className="footer-x__ico"
+      className={`footer-x__ico icone icone--${nome}`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
