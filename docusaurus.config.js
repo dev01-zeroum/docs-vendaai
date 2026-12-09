@@ -125,9 +125,11 @@ module.exports = {
 
   themeConfig: {
     // Card exibido quando o link do site é colado no WhatsApp, Teams,
-    // e-mail ou redes. Sem isto, o link aparece "pelado".
-    // Para trocar a arte: static/img/og-cover.png, 1200x630.
-    image: 'img/og-cover.png',
+    // e-mail ou redes. Este é o da ZEROUM (home, Fale Conosco); as páginas
+    // de cada produto usam o card dele (src/theme/DocItem/Metadata).
+    // Artes em static/img/og/, 1200x630, JPG leve (o WhatsApp ignora
+    // imagem pesada).
+    image: 'img/og/zeroum.jpg',
 
     metadata: [
       {
@@ -139,6 +141,9 @@ module.exports = {
       // só o que ele não deduz sozinho.
       {property: 'og:site_name', content: 'Documentação ZEROUM'},
       {property: 'og:locale', content: 'pt_BR'},
+      {property: 'og:type', content: 'website'},
+      {property: 'og:image:width', content: '1200'},
+      {property: 'og:image:height', content: '630'},
     ],
 
     colorMode: {
