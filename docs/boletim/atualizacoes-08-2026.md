@@ -7,6 +7,8 @@ hide_title: true
 import BoletimHeader from '@site/src/components/boletim/BoletimHeader';
 import HabilitarMelhorias from '@site/src/components/HabilitarMelhorias';
 import Selo from '@site/src/components/shared/Selo';
+import Fluxo from '@site/src/components/shared/Fluxo';
+import PrintPontos from '@site/src/components/shared/PrintPontos';
 
 <BoletimHeader dataPublicacao="agosto de 2026">
 
@@ -62,7 +64,28 @@ Com essa melhoria, a empresa ganha mais controle sobre o uso do sistema, alinhan
 
 Sua equipe comercial na rua com o roteiro certo, todos os dias. Com a Roteirização do VendaAI, o gestor monta as rotas em poucos cliques, o sistema sugere os clientes que mais valem a visita e o vendedor recebe a agenda pronta: menos quilômetros rodados, mais clientes atendidos e mais pedidos fechados.
 
-![Roteirização](https://imgur.com/l3R9siZ.png)
+<Fluxo
+  titulo="Ciclo da rota, do cadastro à visita concluída"
+  passos={[
+    {icone: 'users', titulo: 'Regras no cadastro', texto: 'Jornada do vendedor, prioridade e frequência de visita do cliente', onde: 'Registros → Vendedores · Clientes'},
+    {icone: 'calendar', titulo: 'Planejamento', texto: 'Sugerir rota monta a sequência de visitas do dia', onde: 'Roteirização → Planejamento', status: 'Rascunho'},
+    {icone: 'check', titulo: 'Publicação', texto: 'O gestor ajusta a ordem e publica para o vendedor', status: 'Publicada'},
+    {icone: 'map', titulo: 'Rota do dia', texto: 'Check-in, pedido e navegação em cada parada', onde: 'Roteirização → Rota do dia', status: 'Em execução'},
+    {icone: 'chart', titulo: 'Resultado', texto: 'Taxa de conclusão, pedidos e distância percorrida', status: 'Concluída'},
+  ]}
+/>
+
+<PrintPontos
+  src="https://imgur.com/l3R9siZ.png"
+  alt="Roteirização – Planejamento"
+  pontos={[
+    {x: 25.6, y: 32.4, titulo: 'Incluir cliente', texto: 'Adiciona clientes à rota, com sugestões por proximidade, agenda e potencial de compra.'},
+    {x: 33.9, y: 32.4, titulo: 'Rotas anteriores', texto: 'Rotas já feitas por dia, semana ou mês, que podem ser copiadas para novos dias.'},
+    {x: 61.5, y: 32.4, titulo: 'Sugerir rota', texto: 'Monta a melhor sequência de visitas, com chegada e saída previstas e distância entre as paradas.'},
+    {x: 93.8, y: 22.6, titulo: 'Publicar', texto: 'Envia a rota ao vendedor. Até lá, ela fica como Rascunho.'},
+    {x: 70.8, y: 71.6, titulo: 'Resumo da rota', texto: 'Total de paradas, distância e tempo estimados, com aviso quando um cliente não coube na jornada.'},
+  ]}
+/>
 
 **Menu → Roteirização → Planejamento**
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Icon from '@site/src/components/shared/Icon';
+import EDICOES from '@site/src/edicoes';
 
 export default function Hero() {
   return (
@@ -16,10 +17,7 @@ export default function Hero() {
           contratação e correções de cada ciclo — tudo de forma direta e transparente.
         </p>
         <div className="landing-hero__cta">
-          <Link
-            to="/boletim/atualizacoes-06-2026"
-            className="landing-button landing-button--primary"
-          >
+          <Link to={EDICOES[0].slug} className="landing-button landing-button--primary">
             Ver última edição
             <Icon name="arrow" size={18} />
           </Link>

@@ -1,0 +1,995 @@
+/* ============================================================
+ * MOVIMENTO E COMPONENTES VISUAIS
+ * ------------------------------------------------------------
+ * Animações (clientModules/movimento.js e atalhos.js) e os
+ * componentes Fluxo, PrintPontos e AntesDepois.
+ * Tudo respeita prefers-reduced-motion (fim do arquivo) e sai
+ * estático na impressão.
+ * ============================================================ */
+
+/* ----- 1. Aparecer ao rolar -----
+ * O JS só marca .revelar no que está abaixo da dobra; o resto da
+ * página nunca fica escondido. */
+.revelar {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.revelar.revelado {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease var(--revelar-atraso, 0ms),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--revelar-atraso, 0ms);
+}
+
+/* ----- 2. Stepper que acende -----
+ * Passo ainda não lido: número apagado e trilha cinza. Ao ser lido,
+ * o número acende com um "pop" e a trilha até o próximo se enche. */
+.lista-card__raw ol li.passo::before {
+  background-color: var(--vendaai-border);
+  color: var(--vendaai-text-muted);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.lista-card__raw ol li.passo.passo-visto::before {
+  background-color: var(--ifm-color-primary);
+  color: #0a2540;
+  animation: passo-acende 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lista-card__raw > ol > li.passo::after {
+  background: var(--vendaai-border)
+    linear-gradient(var(--ifm-color-primary), var(--ifm-color-primary)) no-repeat top /
+    100% 0%;
+  transition: background-size 0.7s ease 0.2s;
+}
+
+.lista-card__raw > ol > li.passo.passo-visto::after {
+  background-size: 100% 100%;
+}
+
+@keyframes passo-acende {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* ----- 3. Logo e textos do hero entrando -----
+ * O logo se revela da esquerda para a direita, como as linhas da
+ * marca; o texto sobe logo atrás. */
+.zx-hero__marca {
+  animation: marca-entra 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.zx-hero .zx-eyebrow,
+.zx-hero__titulo,
+.zx-hero__lead,
+.landing-hero__inner > * {
+  animation: sobe 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.zx-hero .zx-eyebrow,
+.landing-hero__inner > :nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.zx-hero__titulo,
+.landing-hero__inner > :nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+.zx-hero__lead,
+.landing-hero__inner > :nth-child(n + 4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes marca-entra {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.3;
+    filter: blur(4px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ----- Logo de produto animado (ProdutoLogo com `animado`) -----
+ * Entra se revelando e, logo depois, um brilho atravessa o logo. O
+ * brilho é recortado no formato do logo (mask-image com o próprio
+ * arquivo) e passa de novo a cada hover. */
+.logo-animado {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.logo-animado .produto-logo {
+  animation: marca-entra 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.logo-animado__brilho {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: var(--logo-mascara) center / contain no-repeat;
+  mask: var(--logo-mascara) center / contain no-repeat;
+  background: linear-gradient(
+      105deg,
+      transparent 38%,
+      var(--logo-brilho, rgba(255, 255, 255, 0.9)) 50%,
+      transparent 62%
+    )
+    150% 0 / 250% 100% no-repeat;
+  animation: brilho 1.3s ease-in-out 0.9s backwards;
+}
+
+/* No escuro o logo é branco: um brilho branco sumiria. Lá ele passa
+ * na segunda cor do produto. */
+[data-theme='dark'] .logo-animado__brilho {
+  --logo-brilho: var(--zx-c2, #bf9dfa);
+}
+
+.logo-animado:hover .logo-animado__brilho {
+  animation: brilho-hover 1s ease-in-out;
+}
+
+@keyframes brilho {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes brilho-hover {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* Zumdesk: digitado. O logo aparece em degraus (um por letra: o símbolo
+ * Z + "umdesk") e o cursor anda junto, pisca três vezes e some. */
+.logo-animado--zumdesk .produto-logo {
+  animation: logo-digita 1.1s steps(7, end) 0.2s backwards;
+}
+
+.logo-animado__cursor {
+  position: absolute;
+  top: 12%;
+  bottom: 4%;
+  left: 100%;
+  width: 3px;
+  margin-left: 6px;
+  border-radius: 2px;
+  background: var(--zx-c1, #2c86f2);
+  opacity: 0;
+  animation:
+    cursor-anda 1.1s steps(7, end) 0.2s backwards,
+    cursor-pisca 0.8s step-end 1.3s 3;
+}
+
+@keyframes logo-digita {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cursor-anda {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes cursor-pisca {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Dosan: o caminhão chega da esquerda, freia com um leve balanço e
+ * deixa linhas de velocidade que se apagam; o nome vem depois. */
+.logo-animado--dosan .produto-logo {
+  animation: none;
+}
+
+.logo-animado--dosan .produto-icone {
+  animation: dosan-chega 0.9s cubic-bezier(0.22, 1.25, 0.36, 1) 0.15s backwards;
+}
+
+.logo-animado--dosan .produto-logo--texto > span:last-child {
+  animation: sobe 0.6s ease 0.85s backwards;
+}
+
+.logo-animado__velocidade {
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--zx-c1, #1c8db8);
+  box-shadow:
+    -6px -10px 0 var(--zx-c1, #1c8db8),
+    -12px 10px 0 var(--zx-c1, #1c8db8);
+  opacity: 0;
+  animation: dosan-vento 1s ease-out 0.35s backwards;
+}
+
+@keyframes dosan-chega {
+  from {
+    opacity: 0;
+    transform: translateX(-160%);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes dosan-vento {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px) scaleX(0.4);
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-6px) scaleX(1);
+  }
+}
+
+/* SeuBI: sobe de baixo para cima, como barras de um gráfico. */
+.logo-animado--seubi .produto-logo {
+  animation: seubi-sobe 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s backwards;
+}
+
+@keyframes seubi-sobe {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(10px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* ----- 4. Ícones que reagem ao hover -----
+ * Cada ícone tem o seu gesto, disparado pelo hover do link, botão
+ * ou card em volta. A curva com "mola" dá o toque de vida. */
+.icone {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s ease,
+    filter 0.2s ease;
+}
+
+:is(a, button, .landing-tipo):hover .icone--arrow {
+  transform: translateX(3px);
+}
+
+:is(a, button):hover :is(.icone--mail, .icone--email) {
+  transform: translateY(-1px) rotate(-10deg);
+}
+
+:is(a, button, .landing-tipo):hover :is(.icone--bulb, .icone--sugestoes) {
+  color: #f5b301;
+  filter: drop-shadow(0 0 4px rgba(245, 179, 1, 0.6));
+}
+
+:is(a, button):hover :is(.icone--chat, .icone--whatsapp, .icone--comercial) {
+  animation: balanca 0.5s ease;
+}
+
+:is(a, button):hover .icone--chamado {
+  transform: translate(1.5px, -1.5px);
+}
+
+:is(a, button):hover :is(.icone--atualizacao, .icone--file, .icone--clipboard) {
+  transform: rotate(-8deg);
+}
+
+:is(a, button):hover .icone--printer {
+  transform: translateY(-2px);
+}
+
+:is(a, button):hover .icone--search {
+  transform: scale(1.15);
+}
+
+:is(a, button, .landing-tipo):hover .icone--gear {
+  transform: rotate(90deg);
+}
+
+:is(a, button, .landing-tipo):hover .icone--check {
+  transform: scale(1.2);
+}
+
+@keyframes balanca {
+  25% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(9deg);
+  }
+
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+/* ----- 5. Barra de leitura ----- */
+.barra-leitura {
+  position: fixed;
+  top: var(--ifm-navbar-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: calc(var(--ifm-z-index-fixed) + 1);
+  pointer-events: none;
+  background: linear-gradient(90deg, #a23bd6, #2c86f2, #29b6f6);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.barra-leitura[hidden] {
+  display: none;
+}
+
+/* ----- 6. Contadores do boletim ----- */
+.resumo-boletim__numero {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--vendaai-text);
+}
+
+/* ----- 11. Selos "Novo" e "Atualizado" no menu ----- */
+.selo-menu > .menu__link::after {
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.selo-menu--novo > .menu__link::after {
+  content: 'Novo';
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.selo-menu--atualizado > .menu__link::after {
+  content: 'Atualizado';
+  color: var(--vendaai-accent);
+  background: color-mix(in srgb, var(--vendaai-accent) 13%, transparent);
+}
+
+[data-theme='dark'] .selo-menu--novo > .menu__link::after {
+  color: #4ade80;
+}
+
+/* ----- 8. Fluxo (Fluxo.jsx) ----- */
+.fluxo {
+  margin: 1.75rem 0;
+}
+
+.fluxo__passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 30px;
+}
+
+/* A seta fica no vão entre os cartões (absolute), para todos terem a
+ * mesma largura: dentro do fluxo ela roubaria espaço só de alguns. */
+.fluxo__passo {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.fluxo__cartao {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.9rem 0.6rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 12px;
+  background: var(--vendaai-surface);
+  text-align: center;
+}
+
+.fluxo__icone {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--vendaai-accent) 13%, transparent);
+  color: var(--vendaai-accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.fluxo__titulo {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--vendaai-text-strong);
+}
+
+.fluxo__texto {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--vendaai-text-muted);
+}
+
+.fluxo__onde {
+  margin: auto 0 0;
+  padding-top: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--vendaai-text-muted);
+  opacity: 0.85;
+}
+
+.fluxo__status {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--vendaai-text-muted);
+}
+
+.fluxo__seta {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 30px;
+  height: 14px;
+  padding: 0 3px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--vendaai-text-muted);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fluxo__legenda {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--vendaai-text-muted);
+}
+
+/* Entrada: cartões em cascata, setas se desenhando entre eles. */
+.fluxo.revelar .fluxo__cartao {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.fluxo.revelar :is(.fluxo__seta-linha, .fluxo__seta-ponta) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.fluxo.revelado .fluxo__cartao {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease calc(var(--fluxo-i) * 0.22s + 0.1s),
+    transform 0.45s ease calc(var(--fluxo-i) * 0.22s + 0.1s);
+}
+
+.fluxo.revelado :is(.fluxo__seta-linha, .fluxo__seta-ponta) {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s ease calc(var(--fluxo-i) * 0.22s + 0.35s);
+}
+
+.fluxo.revelado .fluxo__seta-ponta {
+  transition-delay: calc(var(--fluxo-i) * 0.22s + 0.6s);
+}
+
+@media (max-width: 768px) {
+  .fluxo__passos {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  /* Cartão em linha: ícone à esquerda, texto ao lado. A seta desce
+   * alinhada ao centro do ícone. */
+  .fluxo__cartao {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.1rem;
+    align-items: start;
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+  }
+
+  .fluxo__cartao > :not(.fluxo__icone) {
+    grid-column: 2;
+  }
+
+  .fluxo__icone {
+    grid-row: span 4;
+  }
+
+  .fluxo__titulo {
+    margin: 0;
+  }
+
+  .fluxo__onde {
+    margin: 0;
+    padding-top: 0.1rem;
+  }
+
+  .fluxo__status {
+    justify-self: start;
+    margin-top: 0.25rem;
+  }
+
+  .fluxo__seta {
+    top: 100%;
+    left: calc(0.85rem + 1.1rem);
+    transform: translate(-50%, 6px) rotate(90deg);
+  }
+}
+
+/* ----- 9. Print com pontos (PrintPontos.jsx) ----- */
+.print-pontos {
+  margin: 1.5rem 0;
+}
+
+.print-pontos__tela {
+  position: relative;
+  line-height: 0;
+}
+
+.print-pontos__tela img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.print-pontos__ponto {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #2c86f2;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.print-pontos__ponto:hover,
+.print-pontos__ponto:focus-visible,
+.print-pontos__ponto--aberto {
+  z-index: 3;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* Anel pulsando: chama o olho para os pontos sem precisar de legenda. */
+.print-pontos__ponto::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid #2c86f2;
+  animation: pulsa 2.4s ease-out infinite;
+  animation-delay: calc(var(--ponto-i) * 0.35s);
+  pointer-events: none;
+}
+
+@keyframes pulsa {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  70%,
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.print-pontos__balao {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: max-content;
+  max-width: min(260px, 70vw);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 10px;
+  background: var(--vendaai-surface-elevated, var(--vendaai-surface));
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  color: var(--vendaai-text);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.print-pontos__balao strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--vendaai-text-strong);
+}
+
+.print-pontos__ponto--esq .print-pontos__balao {
+  left: -6px;
+  transform: translateY(4px);
+}
+
+.print-pontos__ponto--dir .print-pontos__balao {
+  left: auto;
+  right: -6px;
+  transform: translateY(4px);
+}
+
+.print-pontos__ponto--baixo .print-pontos__balao {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+
+.print-pontos__ponto:hover .print-pontos__balao,
+.print-pontos__ponto:focus-visible .print-pontos__balao,
+.print-pontos__ponto--aberto .print-pontos__balao {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+:is(.print-pontos__ponto--esq, .print-pontos__ponto--dir):is(
+    :hover,
+    :focus-visible,
+    .print-pontos__ponto--aberto
+  )
+  .print-pontos__balao {
+  transform: none;
+}
+
+.print-pontos figcaption {
+  margin-top: 0.6rem;
+  text-align: left;
+}
+
+.print-pontos__legenda {
+  display: block;
+  text-align: center;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--vendaai-text-muted);
+}
+
+.print-pontos__lista {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+}
+
+.print-pontos__lista li {
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 640px) {
+  .print-pontos__ponto {
+    width: 20px;
+    height: 20px;
+    font-size: 0.65rem;
+  }
+}
+
+/* ----- 10. Antes e depois (AntesDepois.jsx) ----- */
+.antes-depois {
+  margin: 1.5rem 0;
+}
+
+.antes-depois__tela {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 10px;
+  line-height: 0;
+  user-select: none;
+}
+
+.antes-depois__tela img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.antes-depois__depois {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 0 0 var(--divisor));
+}
+
+.antes-depois__linha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--divisor);
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.antes-depois__alca {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.antes-depois__alca::before {
+  content: '‹ ›';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #1f2937;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.antes-depois__tela:has(input:focus-visible) .antes-depois__alca {
+  outline: 3px solid #2c86f2;
+  outline-offset: 2px;
+}
+
+.antes-depois input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.antes-depois__rotulo {
+  position: absolute;
+  top: 10px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.antes-depois__rotulo--antes {
+  left: 10px;
+}
+
+.antes-depois__rotulo--depois {
+  right: 10px;
+}
+
+.antes-depois figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--vendaai-text-muted);
+}
+
+/* ----- 14. Painel de atalhos (atalhos.js) ----- */
+.atalhos {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ifm-z-index-fixed) + 100);
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.45);
+  animation: aparece 0.15s ease;
+}
+
+.atalhos[hidden] {
+  display: none;
+}
+
+.atalhos__caixa {
+  width: min(360px, 90vw);
+  padding: 1.1rem 1.25rem 0.8rem;
+  border: 1px solid var(--vendaai-border);
+  border-radius: 14px;
+  background: var(--vendaai-surface);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  animation: sobe 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  outline: none;
+}
+
+.atalhos__titulo {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: var(--vendaai-text-strong);
+}
+
+.atalhos__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atalhos__lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--vendaai-border);
+  font-size: 0.88rem;
+  color: var(--vendaai-text);
+}
+
+.atalhos__teclas {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--vendaai-text-muted);
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ----- Menos movimento: tudo parado, no estado final ----- */
+@media (prefers-reduced-motion: reduce) {
+  .zx-hero__marca,
+  .logo-animado .produto-logo,
+  .logo-animado__brilho,
+  .logo-animado__cursor,
+  .logo-animado__velocidade,
+  .logo-animado--dosan .produto-icone,
+  .logo-animado--dosan .produto-logo--texto > span:last-child,
+  .zx-hero .zx-eyebrow,
+  .zx-hero__titulo,
+  .zx-hero__lead,
+  .landing-hero__inner > *,
+  .print-pontos__ponto::before,
+  .atalhos,
+  .atalhos__caixa {
+    animation: none;
+  }
+
+  .icone,
+  .print-pontos__ponto,
+  .print-pontos__balao {
+    transition: none;
+  }
+}
+
+/* ----- Impressão: estático e completo ----- */
+@media print {
+  .revelar,
+  .fluxo.revelar .fluxo__cartao {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .fluxo.revelar :is(.fluxo__seta-linha, .fluxo__seta-ponta) {
+    stroke-dashoffset: 0;
+  }
+
+  .barra-leitura,
+  .logo-animado__brilho,
+  .atalhos,
+  .print-pontos__balao,
+  .print-pontos__ponto::before,
+  .antes-depois__linha,
+  .antes-depois input {
+    display: none !important;
+  }
+
+  .print-pontos__ponto {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .fluxo,
+  .print-pontos,
+  .antes-depois {
+    break-inside: avoid;
+  }
+}
