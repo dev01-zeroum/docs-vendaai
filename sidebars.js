@@ -152,10 +152,16 @@ module.exports = {
       ],
     },
     {
-      type: 'doc',
-      id: 'seubi/index',
+      type: 'category',
       label: 'SeuBI',
       className: 'sidebar-produto sidebar-produto--seubi',
+      link: {type: 'doc', id: 'seubi/index'},
+      items: [
+        {type: 'doc', id: 'seubi/paineis', label: 'Usar os painéis'},
+        {type: 'doc', id: 'seubi/ia-e-whatsapp', label: 'IA e WhatsApp'},
+        {type: 'doc', id: 'seubi/relatorios-e-acesso', label: 'Relatórios e acesso'},
+        {type: 'doc', id: 'seubi/studio', label: 'SeuBI Studio'},
+      ],
     },
     // Contato vale para todos os produtos: fica fora deles, depois de uma
     // linha (custom.css, .sidebar-divisor). Clicar abre o Suporte (com as

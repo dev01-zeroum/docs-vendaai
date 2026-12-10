@@ -17,7 +17,6 @@ module.exports = [
   {
     id: 'seubi',
     cores: ['#8F8DF7', '#B6B5FB'],
-    status: 'Documentação em desenvolvimento',
     nome: 'SeuBI',
     tipo: 'Business Intelligence',
     descricao:
