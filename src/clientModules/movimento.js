@@ -59,8 +59,13 @@ function observar(callback, opcoes) {
 
 // ----- 1. Aparecer ao rolar -----
 function prepararRevelar() {
-  const alvos = [...document.querySelectorAll(REVELAR)].filter(
-    (el) => !el.closest('.revelar') && abaixoDaDobra(el),
+  // O clique no sumário também chama onRouteDidUpdate e desliga os
+  // observadores: o que ainda esperava a rolagem (.revelar sem
+  // .revelado) volta a ser observado, senão ficaria invisível.
+  const alvos = [...document.querySelectorAll(REVELAR)].filter((el) =>
+    el.classList.contains('revelar')
+      ? !el.classList.contains('revelado')
+      : !el.closest('.revelar') && abaixoDaDobra(el),
   );
   if (!alvos.length) return;
 
