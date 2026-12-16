@@ -100,11 +100,9 @@ docs-boletim/
 │   │   └── atualizacoes-06-2026.md
 │   ├── manual/                 # Manual de uso do VendaAI (1 arquivo por módulo)
 │   │   ├── sobreovendaai.md
-│   │   ├── acessandovendaai.md
 │   │   ├── paginainicial.md
 │   │   ├── dashboard.md
 │   │   ├── negocios.md
-│   │   ├── agenda.md
 │   │   ├── catalogo.md
 │   │   ├── clientes.md
 │   │   ├── vendas.md

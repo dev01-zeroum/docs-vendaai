@@ -76,7 +76,6 @@ module.exports = {
           label: 'Manual',
           items: [
             {type: 'doc', id: 'manual/sobreovendaai', label: 'Sobre o VendaAI'},
-            {type: 'doc', id: 'manual/acessandovendaai', label: 'Acessando o VendaAI'},
             {
               type: 'doc',
               id: 'manual/paginainicial',
@@ -84,8 +83,7 @@ module.exports = {
               key: 'home-manual',
             },
             {type: 'doc', id: 'manual/dashboard', label: 'Dashboard'},
-            {type: 'doc', id: 'manual/negocios', label: 'Negócios (CRM)'},
-            {type: 'doc', id: 'manual/agenda', label: 'Agenda'},
+            {type: 'doc', id: 'manual/negocios', label: 'Negócios e Atividades'},
             {type: 'doc', id: 'manual/catalogo', label: 'Catálogo'},
             {type: 'doc', id: 'manual/clientes', label: 'Clientes'},
             {type: 'doc', id: 'manual/vendas', label: 'Vendas'},

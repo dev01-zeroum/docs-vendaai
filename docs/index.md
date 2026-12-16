@@ -28,9 +28,9 @@ import EDICOES from '@site/src/edicoes';
       to: '/manual/sobreovendaai',
       links: [
         {label: 'Sobre o VendaAI', to: '/manual/sobreovendaai'},
-        {label: 'Acessando o VendaAI', to: '/manual/acessandovendaai'},
         {label: 'Vendas', to: '/manual/vendas'},
         {label: 'Clientes', to: '/manual/clientes'},
+        {label: 'Dashboard', to: '/manual/dashboard'},
       ],
     },
   ]}
@@ -42,8 +42,8 @@ import EDICOES from '@site/src/edicoes';
     ctaLabel: 'Conhecer o VendaAI',
     itens: [
       {icon: 'chart', titulo: 'Dashboard', to: '/manual/dashboard'},
-      {icon: 'kanban', titulo: 'Negócios (CRM)', to: '/manual/negocios'},
-      {icon: 'calendar', titulo: 'Agenda', to: '/manual/agenda'},
+      {icon: 'kanban', titulo: 'Negócios e Atividades', to: '/manual/negocios'},
+      {icon: 'home', titulo: 'Página Inicial', to: '/manual/paginainicial'},
       {icon: 'book', titulo: 'Catálogo', to: '/manual/catalogo'},
       {icon: 'users', titulo: 'Clientes', to: '/manual/clientes'},
       {icon: 'cart', titulo: 'Vendas', to: '/manual/vendas'},
