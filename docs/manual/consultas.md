@@ -1,6 +1,6 @@
 ---
 title: 'Consultas'
-description: 'Consultas do VendaAI: dados de clientes, pedidos, comissões, estoque e pesquisas integrados ao Protheus.'
+description: 'Consultas do VendaAI: títulos, pedidos do ERP, comissões, tickets e as outras consultas que a empresa pode usar.'
 hide_title: true
 ---
 
@@ -9,180 +9,69 @@ import ListaCard from '@site/src/components/shared/ListaCard';
 
 <ManualHeader
   titulo="Consultas"
-  resumo="Informações financeiras e operacionais integradas ao Protheus.">
+  resumo="Títulos, pedidos do ERP, comissões e outras consultas.">
 
-A aba **Consultas** do **VendaAI** oferece diversas opções para consulta de informações importantes diretamente integradas ao sistema **Protheus**, como dados de **clientes**, **pedidos**, **comissões**, **divergências de estoque** e **pesquisas de satisfação**.
+Em **Consultas** você vê informações que vêm do **ERP da empresa**, como títulos, pedidos e comissões, sem precisar abrir o ERP.
 
 </ManualHeader>
 
-## 1 - Títulos em Aberto
+:::info As consultas do seu menu
+Cada empresa escolhe quais consultas usa, e cada perfil vê só as que pode abrir. Por isso o seu menu pode ter menos itens do que esta página.
+:::
 
-A consulta de **Títulos em Aberto** permite visualizar os **títulos pendentes de pagamento**, auxiliando no **controle financeiro**.
+![Menu Consultas com Títulos, Pedidos ERP, Tickets e Comissões](/img/manual/consultas/menu.jpg)
 
-Os dados podem ser filtrados por:
-
-<ListaCard>
-
-- **Status** – Filtra os títulos conforme sua situação (ex.: pendente, pago etc.).
-- **Cliente** – Permite buscar um cliente específico.
-- **Intervalo de Datas** – Possibilita a filtragem por períodos como: *Este Mês, Últimos 7 Dias, Últimos 30 Dias, Mês Passado, Últimos 3 Meses, Últimos 6 Meses ou Últimos 12 Meses.*
-
-</ListaCard>
-
-Após a aplicação dos filtros, os resultados são exibidos em uma **tabela estruturada**, contendo os seguintes campos:
+## Como toda consulta funciona
 
 <ListaCard>
 
-- **Ações**
-- **Status**
-- **Nota**
-- **Vendedor**
-- **Parcela**
-- **Nº Banco**
-- **Pedido**
-- **Vencimento Real**
-- **Vencimento**
-- **Data Baixa**
-- **Emissão**
-- **Preço**
-- **Balanço**
+1. Escolha os filtros do topo: normalmente o **cliente** (ou o vendedor) e o **Intervalo de datas**.
+2. Clique em **Pesquisar**.
+3. Veja o resultado na tabela abaixo dos filtros.
 
 </ListaCard>
 
----
+A consulta busca os dados no ERP na hora em que você pesquisa. Se o ERP estiver fora do ar, a tabela volta vazia ou com aviso de erro.
 
-## 2 - Pedidos ERP
+## Títulos
 
-A consulta de **Pedidos ERP** permite visualizar os pedidos registrados no sistema **Protheus**.
+![Consulta de Títulos em Aberto, com os filtros de status, cliente e datas](/img/manual/consultas/titulos.jpg)
 
-Assim como em **Títulos em Aberto**, é possível aplicar filtros por:
+Os títulos a receber dos clientes. Filtre pelo **Status** (por exemplo, em aberto ou pago), pelo **cliente** e pelo **Intervalo de datas**. A tabela mostra a nota, a parcela, o pedido, o vencimento, a data da baixa, o valor e o saldo de cada título.
 
-<ListaCard>
+## Pedidos ERP
 
-- **Cliente**
-- **Intervalo de Datas** (mesmas opções de período)
+![Consulta de Pedidos ERP, com os filtros de cliente e datas](/img/manual/consultas/pedidos-erp.jpg)
 
-</ListaCard>
+Os pedidos que estão no ERP, inclusive os que não nasceram no VendaAI. A tabela mostra o pedido no ERP, o cliente, o vendedor, a condição de pagamento, a tabela de preço, a transportadora e a comissão.
 
-Na tabela de resultados, são exibidos os seguintes campos:
+## Comissões
 
-<ListaCard>
+![Consulta de Comissões, com o vendedor, as datas e os totais](/img/manual/consultas/comissoes.jpg)
 
-- **Empresa**
-- **Pedido ERP**
-- **Cliente**
-- **Vendedor**
-- **Condição de Pagamento**
-- **Tabela de Preço**
-- **Transportadora**
+Escolha o **vendedor** e o período. Os cards mostram o **Valor total de vendas**, o **Total de comissão** e os **Clientes**. A tabela mostra cada título com a emissão, o vencimento, o valor e a comissão.
 
-</ListaCard>
+## As outras consultas
 
-Essas informações auxiliam na análise das **condições de cada pedido**, incluindo dados relevantes para a **gestão comercial e de comissões**.
+<ListaCard
+  items={[
+    { titulo: 'Tickets', desc: 'As ocorrências que os vendedores abrem sobre pedidos e clientes, com o status e o tipo de cada uma.' },
+    { titulo: 'Pedidos em andamento', desc: 'Os itens dos pedidos que ainda não foram faturados por completo no ERP, com a quantidade faturada, a quantidade a faturar e as datas previstas.' },
+    { titulo: 'Extrato do saldo flex', desc: 'Quanto do saldo flex do vendedor foi usado em cada item de pedido.' },
+    { titulo: 'Premiações', desc: 'Os prêmios dos vendedores nos planos de premiação da empresa.' },
+    { titulo: 'Poder de Terceiros', desc: 'O estoque da empresa que está com terceiros, como em consignação.' },
+    { titulo: 'Divergência de estoque', desc: 'As diferenças de estoque registradas por produto, com o lote, a validade e quem registrou.' },
+    { titulo: 'Pesquisa de satisfação', desc: 'As respostas dos clientes às pesquisas enviadas depois do pedido. Pode ser exportada para o Excel.' },
+    { titulo: 'Pendências de integração', desc: 'Os registros do ERP que ainda não chegaram ao VendaAI.' },
+  ]}
+/>
 
----
+## Dúvidas frequentes
 
-## 3 - Tickets
-
-A consulta de **Tickets** exibe as ocorrências registradas pelos vendedores para comunicação interna com a empresa.
-
-Esses registros são utilizados para relatar situações, solicitações ou problemas identificados no dia a dia comercial, facilitando o acompanhamento e a resolução pelas áreas responsáveis.
-
-Os dados podem ser consultados e organizados para melhor controle das interações e ocorrências internas.
-
----
-
-## 4 - Comissões
-
-A consulta de **Comissões** apresenta o cálculo das comissões dos vendedores com base nas vendas realizadas.
-
-Essa funcionalidade permite acompanhar os valores gerados por período, cliente ou vendedor, oferecendo maior transparência e controle sobre a remuneração variável.
-
-Os dados podem ser filtrados para análise detalhada dos resultados e desempenho de cada vendedor.
-
----
-
-## 5 - Divergência de Estoque
-
-A consulta de **Divergência de Estoque** permite verificar diferenças entre o **estoque registrado** e os **pedidos realizados**.
-
-A filtragem pode ser feita por:
-
-<ListaCard>
-
-- **Produto**
-- **Data**
-
-</ListaCard>
-
-A tabela exibe informações importantes para o controle de estoque:
-
-<ListaCard>
-
-- **Ações**
-- **Código**
-- **Produto**
-- **Quantidade Diferente (QTDE DIFF)**
-- **Lote**
-- **Validade**
-- **Criado Por**
-- **Criado Em**
-
-</ListaCard>
-
-Essa consulta auxilia na identificação e correção de possíveis falhas no processo de **estoque e expedição de produtos**.
-
-![Consulta de divergência de estoque](https://i.imgur.com/DyFRWE3.png)
-
----
-
-## 6 - Pesquisa de Satisfação
-
-Por fim, a aba **Pesquisa de Satisfação** permite acessar os resultados das **pesquisas realizadas com os clientes** sobre o **atendimento** e os **produtos**.
-
-Assim como nas demais consultas, é possível aplicar filtros por:
-
-<ListaCard>
-
-- **Pedido**
-- **Data**
-
-</ListaCard>
-
-A tabela de resultados apresenta as seguintes informações:
-
-<ListaCard>
-
-- **Código Web**
-- **Pedido ERP**
-- **Cliente**
-- **Vendedor**
-- **Criado Por**
-
-</ListaCard>
-
-Além disso, essa seção disponibiliza a opção de **exportação para Excel**, permitindo uma análise mais detalhada e a criação de **relatórios personalizados**.
-
-![Consulta de pesquisa de satisfação, com opção de exportar para Excel](https://i.imgur.com/Vthumhs.png)
-
----
-
-## 7 - Resumo
-
-A aba **Consultas** do **VendaAI** disponibiliza diversas ferramentas para gerenciamento e análise de dados integrados ao sistema **Protheus**.
-
-Por meio das consultas disponíveis, é possível acompanhar informações relacionadas a:
-
-<ListaCard>
-
-- **Títulos em Aberto**
-- **Pedidos ERP**
-- **Comissões**
-- **Divergências de Estoque**
-- **Pesquisas de Satisfação**
-
-</ListaCard>
-
-Os recursos de filtragem permitem localizar informações com maior precisão, utilizando diferentes critérios de busca e períodos específicos.
-
-Além disso, a exibição dos dados em tabelas estruturadas facilita o acompanhamento operacional, o controle dos processos e a tomada de decisões estratégicas.
+<ListaCard
+  items={[
+    { titulo: 'A consulta voltou vazia.', desc: 'Confira o cliente e o Intervalo de datas. Os títulos e pedidos de outros vendedores só aparecem se o seu perfil permitir.' },
+    { titulo: 'O valor é diferente do ERP.', desc: 'A consulta mostra o que o ERP devolve. Se houver diferença, ela está no ERP ou no período escolhido.' },
+    { titulo: 'Não vejo uma consulta no menu.', desc: 'A empresa não usa essa consulta ou o seu perfil não tem permissão. Fale com o administrador.' },
+  ]}
+/>

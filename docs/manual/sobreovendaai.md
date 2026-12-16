@@ -1,102 +1,80 @@
 ---
 title: 'Sobre o VendaAI'
-description: 'Visão geral do VendaAI — plataforma B2C e B2B para representantes, distribuidores, vendedores e clientes.'
+description: 'O que é o VendaAI, como entrar, como trocar de empresa e o que tem em cada área do painel.'
 hide_title: true
 ---
 
 import ManualHeader from '@site/src/components/manual/ManualHeader';
+import ListaCard from '@site/src/components/shared/ListaCard';
 import LinksGrid from '@site/src/components/shared/LinksGrid';
 
 <ManualHeader
   titulo="Sobre o VendaAI"
-  resumo="Visão geral da plataforma e do que cada área entrega.">
+  resumo="Como entrar e o que tem em cada área do painel.">
 
-**VendaAI** é um portal online **B2C (Business to Consumer)** e **B2B (Business to Business)**, desenvolvido para potencializar as vendas de **representantes, distribuidores, vendedores e clientes**.
+O **VendaAI** é a plataforma de vendas da empresa: catálogo, pedidos, clientes, CRM e indicadores num só lugar, no computador e no celular.
 
 </ManualHeader>
 
-## Visão geral
+## Entrar no VendaAI
 
-Com uma plataforma **intuitiva, eficiente e adaptada para dispositivos móveis**, o **VendaAI** conecta o time comercial aos clientes de forma estratégica, proporcionando mais **agilidade, organização e produtividade** no processo de vendas.
+Abra o endereço que a sua empresa passou. O endereço tem o nome da empresa, por exemplo `empresa.vendaai.com.br`.
 
-Enquanto você foca no crescimento do seu negócio, o **VendaAI** oferece uma solução completa para **otimizar processos**, **melhorar a experiência de compra** e **fortalecer o relacionamento com seus clientes**. Com isso, sua equipe de vendas ganha mais **autonomia**, **insights valiosos** e ferramentas para alcançar **resultados ainda melhores**.
+![Tela de login do VendaAI](/img/manual/sobre/login.jpg)
 
----
+<ListaCard>
 
-## Funcionalidades do VendaAI
+1. Confira a empresa em **Cliente atual**. Se aparecer "Não selecionado", clique em **Mudar**.
+2. Digite o **usuário ou e-mail** e a **senha**.
+3. Clique em **Log in**.
 
-O **VendaAI** disponibiliza diversas funcionalidades que podem ser utilizadas de acordo com as necessidades de cada empresa. Esses recursos auxiliam na **gestão comercial**, no **relacionamento com clientes** e na **organização dos processos de vendas**.
+</ListaCard>
 
-Na parte superior do **painel**, estão disponíveis elementos adicionais de **navegação e controle da plataforma**, como o **ícone de idioma** (representado por uma bandeira), o **carrinho de compras**, o **sino de notificações** para alertas importantes, o **controle de tema** e o **perfil do usuário logado**, que exibe o **nome do usuário**.
+Para trocar de empresa, clique em **Mudar**, ligue **Mudar para inquilino**, digite o **nome da instância** em letras minúsculas e confirme. O nome da instância é o mesmo do endereço da empresa.
 
-No canto superior direito, encontra-se o botão azul **"Configurações"**, que permite **personalizar os elementos exibidos na página principal**:
+![Janela Trocar de Cliente, com o campo Nome da instância](/img/manual/sobre/trocar-empresa.jpg)
 
-![Painel do VendaAI](https://i.imgur.com/54ZUbbX.png)
+<ListaCard
+  items={[
+    { titulo: 'Esqueci a senha', desc: 'Clique em "Esqueceu a senha?", digite o e-mail do seu cadastro e siga o link que chega por e-mail.' },
+    { titulo: 'Não tenho usuário', desc: 'Peça ao administrador do VendaAI na sua empresa: só ele pode criar usuários.' },
+  ]}
+/>
+
+:::info Homologação e produção
+Algumas empresas têm dois endereços. O de **homologação** (`empresa.homolog.vendaai.com.br`) serve para testes: nada do que você faz nele vale de verdade. O de **produção** (`empresa.vendaai.com.br`) é o oficial.
+:::
+
+## O painel
+
+![Painel do VendaAI, com o menu à esquerda e a barra do topo](/img/manual/sobre/painel.jpg)
+
+- **Menu à esquerda:** as áreas do VendaAI. Você vê só as áreas que o seu perfil pode usar.
+- **Barra do topo:** idioma, carrinho, notificações, mensagens, tema claro ou escuro, troca de filial e o menu do usuário.
+- **Filial:** o nome ao lado do usuário (ex.: "Filial 01 - Matriz") é a filial em que você está trabalhando. Clique no ícone de prédio para trocar.
+
+## As áreas do VendaAI
 
 <LinksGrid
-  eyebrow="Áreas da plataforma"
-  titulo="Conheça cada parte do VendaAI"
-  lead="Clique em qualquer card abaixo para acessar a página detalhada da funcionalidade."
   items={[
-    {
-      icon: 'home',
-      titulo: 'Página Inicial',
-      desc: 'Divulgue campanhas, novos produtos, comunicados, vídeos e conteúdos institucionais — parametrizados por usuário.',
-      href: '/manual/paginainicial',
-    },
-    {
-      icon: 'chart',
-      titulo: 'Dashboard',
-      desc: 'Visão geral do desempenho comercial em gráficos e indicadores: pedidos, orçamentos, vendas e CRM.',
-      href: '/manual/dashboard',
-    },
-    {
-      icon: 'kanban',
-      titulo: 'Negócios (CRM)',
-      desc: 'Gerencie oportunidades em funis de vendas, acompanhe negociações e identifique pendências.',
-      href: '/manual/negocios',
-    },
-    {
-      icon: 'calendar',
-      titulo: 'Agenda',
-      desc: 'Organize tarefas diárias, semanais ou mensais e acompanhe as atividades da equipe comercial.',
-      href: '/manual/agenda',
-    },
-    {
-      icon: 'book',
-      titulo: 'Catálogo',
-      desc: 'Apresente os produtos disponíveis com preços e estoque conforme o cliente atendido.',
-      href: '/manual/catalogo',
-    },
-    {
-      icon: 'users',
-      titulo: 'Clientes',
-      desc: 'Consulte e gerencie clientes e prospects, com dados de contato e informações comerciais.',
-      href: '/manual/clientes',
-    },
-    {
-      icon: 'cart',
-      titulo: 'Vendas',
-      desc: 'Crie e acompanhe pedidos no fluxo completo de vendas do VendaAI.',
-      href: '/manual/vendas',
-    },
-    {
-      icon: 'clipboard',
-      titulo: 'Análise de Pedidos',
-      desc: 'Acompanhe pedidos registrados, status, vendedor, cliente e valores em uma visão consolidada.',
-      href: '/manual/analisepedidos',
-    },
-    {
-      icon: 'search',
-      titulo: 'Consultas',
-      desc: 'Visualize títulos em aberto, pedidos integrados com Protheus e demais informações financeiras.',
-      href: '/manual/consultas',
-    },
-    {
-      icon: 'folder',
-      titulo: 'Registros',
-      desc: 'Centralize cadastros: produtos, pagamentos, vendedores, clientes, fornecedores, campanhas e endereços.',
-      href: '/manual/registros',
-    },
+    { icon: 'home', titulo: 'Página Inicial', desc: 'Atalhos, comunicados da empresa, aprovações pendentes e atividades do dia.', href: '/manual/paginainicial' },
+    { icon: 'chart', titulo: 'Dashboard', desc: 'Vendas, orçamentos, faturamento e metas do período.', href: '/manual/dashboard' },
+    { icon: 'kanban', titulo: 'Negócios e Atividades', desc: 'O funil de vendas (CRM) e a agenda de ligações, visitas e reuniões.', href: '/manual/negocios' },
+    { icon: 'book', titulo: 'Catálogo', desc: 'Os produtos com o preço e o estoque do cliente escolhido.', href: '/manual/catalogo' },
+    { icon: 'users', titulo: 'Clientes', desc: 'A carteira de clientes e prospects.', href: '/manual/clientes' },
+    { icon: 'cart', titulo: 'Vendas', desc: 'Criar, acompanhar e exportar pedidos.', href: '/manual/vendas' },
+    { icon: 'clipboard', titulo: 'Análise de Pedidos', desc: 'Aprovar ou recusar pedidos bloqueados.', href: '/manual/analisepedidos' },
+    { icon: 'search', titulo: 'Consultas', desc: 'Títulos, pedidos do ERP, comissões e outras consultas.', href: '/manual/consultas' },
+    { icon: 'folder', titulo: 'Registros', desc: 'Os cadastros que o VendaAI usa: produtos, preços, status, vendedores e outros.', href: '/manual/registros' },
+  ]}
+/>
+
+## Dúvidas frequentes
+
+<ListaCard
+  items={[
+    { titulo: 'Não vejo uma área do menu.', desc: 'O menu mostra só o que o seu perfil pode usar e o que a sua empresa contratou. Peça a liberação ao administrador.' },
+    { titulo: 'O login diz que o usuário não existe.', desc: 'Confira a empresa em Cliente atual. O mesmo usuário não vale em outra empresa.' },
+    { titulo: 'Vejo dados de outra filial.', desc: 'Confira a filial no topo, ao lado do seu nome, e troque se precisar.' },
   ]}
 />

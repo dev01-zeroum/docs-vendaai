@@ -1,47 +1,58 @@
 ---
 title: 'Catálogo'
-description: 'O Catálogo do VendaAI: consulta de produtos, preços personalizados por cliente e filtros de estoque.'
+description: 'O Catálogo do VendaAI: escolher o cliente, ver preço e estoque, filtrar produtos e montar o carrinho que vira pedido.'
 hide_title: true
 ---
 
 import ManualHeader from '@site/src/components/manual/ManualHeader';
+import ListaCard from '@site/src/components/shared/ListaCard';
 
 <ManualHeader
   titulo="Catálogo"
-  resumo="Produtos, preços por cliente e filtros de estoque.">
+  resumo="Produtos com o preço do cliente e o carrinho que vira pedido.">
 
-O painel da aba **Catálogo** exibe uma **janela modal de seleção de clientes**, permitindo a visualização de **preços personalizados** de acordo com cada cliente.
+O **Catálogo** mostra os produtos com o **preço do cliente escolhido**. Os produtos que você põe no carrinho viram um pedido.
 
 </ManualHeader>
 
-## Seleção do cliente
+## 1. Escolher o cliente
 
-A interface conta com um **campo de pesquisa na parte superior**, que facilita a localização de **clientes específicos** de forma rápida e eficiente:
+Ao abrir o Catálogo, escolha o cliente. O preço de cada produto depende da **tabela de preço** dele.
 
-![Janela de seleção de clientes, com campo de pesquisa no topo](https://i.imgur.com/h72thdl.png)
+![Janela de escolha do cliente, com busca e o botão Selecionar](/img/manual/catalogo/escolher-cliente.jpg)
 
-A tabela apresentada organiza as informações em **colunas estruturadas**, como **Nome**, **CPF/CNPJ**, **Telefone**, **Código** e **Status de atividade do cliente**.
+Busque pelo nome, CPF/CNPJ ou código e clique em **Selecionar**. Em **Buscar clientes**, escolha entre **Ativos**, **Inativos** ou **Ambos**.
 
-Ao lado de cada registro, há o botão azul **“Selecionar”**, que permite escolher o **cliente desejado** para consulta de **preços personalizados**:
+## 2. Encontrar os produtos
 
-![Botão “Selecionar” ao lado de cada cliente da lista](https://i.imgur.com/gMeQgat.png)
+![Catálogo com os filtros à esquerda e os produtos à direita](/img/manual/catalogo/catalogo.jpg)
 
-## Filtros de busca
+<ListaCard
+  items={[
+    { titulo: 'Cliente e Tabela de preço', desc: 'O cliente escolhido e a tabela usada nos preços. Troque a tabela se o cliente tiver mais de uma.' },
+    { titulo: 'Busca', desc: 'Procure pelo nome ou pelo código do produto.' },
+    { titulo: 'Estoque', desc: 'Todos, só os Disponíveis ou só os Indisponíveis. O número do estoque aparece verde quando há saldo e vermelho quando está zerado.' },
+    { titulo: 'Preço Máx., Categorias e Marcas', desc: 'Limite o preço e marque as categorias e marcas. Depois clique em Buscar.' },
+    { titulo: 'Ordenação e visualização', desc: 'No canto superior direito, ordene (ex.: Nome A-Z) e troque entre lista e grade.' },
+  ]}
+/>
 
-Na parte inferior da tela principal, encontram-se **filtros relacionados ao Estoque**, que permitem exibir **produtos disponíveis ou indisponíveis**.
+No cartão do produto, **UM** é a unidade de medida. Quando aparece um segundo valor (ex.: "UN | 12 UN"), o produto é vendido em múltiplos daquela quantidade.
 
-Além disso, há um controle para definição do **Preço Máximo**, facilitando a busca por itens dentro de uma **faixa de valor específica**.
+## 3. Montar o carrinho e abrir o pedido
 
-Também é possível refinar a pesquisa por meio das opções de **Categorias** e **Grupos**, tornando a seleção de produtos mais **rápida e precisa**.
+Clique em **Adicionar ao Carrinho**. Depois ajuste a quantidade com **−** e **+**, ou apague o item na lixeira. O número no ícone do carrinho mostra quantos itens ele tem.
 
-A seguir, é apresentada a **imagem da janela**:
+![Carrinho de Compras com os itens, o preço total e o botão Abrir Pedido](/img/manual/catalogo/carrinho.jpg)
 
-![Filtros do catálogo: estoque, preço máximo, categorias e grupos](https://i.imgur.com/wHCw1LV.png)
+Clique no botão redondo do carrinho, no canto inferior direito, e depois em **Abrir Pedido**. O VendaAI abre a tela do pedido com o cliente e os itens já preenchidos. Para terminar, siga o [passo a passo de Vendas](/manual/vendas#criar-um-pedido).
 
-## Lista de produtos
+## Dúvidas frequentes
 
-Os **produtos** são organizados em **cartões individuais**, que contêm informações como **nome**, **código do produto**, **quantidade em estoque** e **preço unitário**.
-
-Cada item possui um botão de **adição ao carrinho**, permitindo sua **inclusão rápida na compra**:
-
-![Produtos do catálogo em cartões, com botão de adicionar ao carrinho](https://i.imgur.com/KbHgJ0m.png)
+<ListaCard
+  items={[
+    { titulo: 'O preço é diferente do que o cliente paga.', desc: 'O Catálogo mostra o preço da tabela, antes dos descontos, impostos e condições do pedido. O valor final aparece no pedido.' },
+    { titulo: 'O produto não aparece.', desc: 'Confira os filtros de Estoque, Preço Máx., Categorias e Marcas, e se o produto está na tabela de preço do cliente.' },
+    { titulo: 'Não consigo pôr quantidade quebrada.', desc: 'O produto é vendido em múltiplos. Use a quantidade da embalagem que aparece ao lado da unidade.' },
+  ]}
+/>

@@ -1,6 +1,6 @@
 ---
 title: 'Vendas'
-description: 'Vendas no VendaAI: como criar um pedido passo a passo e acompanhar a lista de pedidos cadastrados.'
+description: 'Vendas no VendaAI: a lista de pedidos, criar um pedido passo a passo, salvar como orçamento ou enviar, e as ações de cada pedido.'
 hide_title: true
 ---
 
@@ -9,59 +9,73 @@ import ListaCard from '@site/src/components/shared/ListaCard';
 
 <ManualHeader
   titulo="Vendas"
-  resumo="Criação e acompanhamento de pedidos no VendaAI.">
+  resumo="Criar, acompanhar e exportar pedidos.">
 
-O painel da aba **Pedidos** do sistema **VendaAI** exibe a **lista de pedidos cadastrados**, permitindo a visualização de **informações detalhadas**.
+Em **Vendas** ficam todos os pedidos e orçamentos. Daqui você cria um pedido, acompanha o status e exporta a lista para o Excel.
 
 </ManualHeader>
 
-## Lista de pedidos
+## A lista de pedidos
 
-A interface apresenta um **campo de pesquisa no topo**, facilitando a localização de **pedidos específicos** por **código**, **cliente** ou **vendedor**.
+![Lista de pedidos, com os filtros de empresa e status, a busca e a exportação](/img/manual/vendas/lista.jpg)
 
-Os pedidos são organizados em uma **tabela estruturada**, com colunas que exibem dados como **ações**, **empresa**, **código web**, **status**, **cliente**, **tipo**, **condição de pagamento**, **preço total** e **vendedor**.
+<ListaCard
+  items={[
+    { titulo: 'Empresa / Filial e Status', desc: 'Os dois filtros do topo. Marque um ou mais status para ver só esses pedidos.' },
+    { titulo: 'Pesquisar', desc: 'Busque pelo código do pedido, pelo cliente ou pelo vendedor.' },
+    { titulo: 'Filtros', desc: 'Mais filtros: nota fiscal, cliente, vendedor, tabela de preço, condição de pagamento, produto e datas.' },
+    { titulo: 'Exportar para o Excel', desc: 'Baixa os pedidos da lista, com os filtros aplicados. O manual do Dashboard explica cada coluna e como conferir os números.' },
+    { titulo: 'Preço Total', desc: 'O valor do pedido com impostos.' },
+  ]}
+/>
 
-Cada linha da tabela possui um botão de **ações**, permitindo **interações rápidas** com os registros.
+O botão **Ações** de cada pedido tem estas opções:
 
-Na parte superior direita da tela, há um botão de **filtros**, que permite a **segmentação dos pedidos** conforme critérios específicos. Além disso, estão disponíveis opções para **exportação para Excel** e **criação de novos pedidos**, otimizando a **gestão e o controle das vendas**.
+![Menu Ações do pedido](/img/manual/vendas/acoes.jpg)
 
-A seguir, é apresentada uma **imagem de exemplo**:
+<ListaCard
+  items={[
+    { titulo: 'Visualizar e Editar', desc: 'Abrem o pedido. Editar só aparece enquanto o status do pedido permite mudança.' },
+    { titulo: 'Copiar venda', desc: 'Cria um pedido novo com o mesmo cliente e os mesmos itens.' },
+    { titulo: 'Orçamento Perdido', desc: 'Encerra um orçamento que não virou venda, com o motivo da perda.' },
+    { titulo: 'Imprimir e Compartilhar', desc: 'Gera o PDF do pedido ou um link para enviar ao cliente.' },
+    { titulo: 'Registrar Ticket', desc: 'Abre uma ocorrência sobre o pedido para a empresa.' },
+  ]}
+/>
 
-![Listagem de pedidos, com filtros, exportação e criação de novo pedido](https://i.imgur.com/CNYgerp.png)
+## Criar um pedido
 
-## Criar um novo pedido
+Clique em **Criar novo pedido**. Você também pode começar pelo [Catálogo](/manual/catalogo) e clicar em Abrir Pedido.
 
-Para incluir uma **nova venda**, é necessário clicar no botão **"+ Criar novo pedido"**, localizado no **canto superior direito**, e seguir o passo a passo abaixo:
-
-<ListaCard>
-
-1. **Selecionar o cliente** — no campo **"Selecione um cliente"**, busque pelo **nome, CPF, CNPJ ou código do cliente** para associá-lo ao pedido.
-2. **Informar um contato** — caso necessário, selecione ou crie um novo **contato vinculado ao cliente** escolhido.
-3. **Definir o tipo de transação** — escolha o tipo de transação, como **"Venda"**, para determinar a **natureza do pedido**.
-4. **Escolher a condição de pagamento** — selecione a forma de pagamento, como **"À vista"** ou **"Parcelado"**.
-5. **Definir a tabela de preço** — escolha a **tabela de preços aplicável**, como **"Padrão Geral"** ou outras disponíveis.
-6. **Identificar o vendedor** — o campo exibe o **vendedor responsável pelo pedido**. Caso necessário, ajuste a informação.
-7. **Selecionar a modalidade de frete** — defina a opção de frete, como **"FOB"** ou **"CIF"**, conforme a negociação.
-8. **Escolher a transportadora** — busque e selecione a **transportadora responsável pela entrega** do pedido.
-9. **Definir a data de entrega** — insira a **data prevista de entrega** do pedido ao cliente.
-10. **Adicionar mensagem na nota** — caso necessário, insira uma **mensagem adicional** que será incluída na nota fiscal.
-11. **Registrar observações** — adicione quaisquer **observações adicionais relevantes** para o pedido.
-
-</ListaCard>
-
-![Tela de cadastro do pedido](https://i.imgur.com/Nuc9Lw4.png)
-
-## Produtos e finalização
-
-Depois siga com:
+![Tela do pedido, com Cliente, Sobre o pedido, Sobre o Negócio, Produtos e Resumo](/img/manual/vendas/novo-pedido.jpg)
 
 <ListaCard>
 
-1. **Acoplar a um negócio** — caso necessário, indique se o pedido está vinculado a algum **negócio no CRM**.
-2. **Adicionar produto** — adicione os **produtos desejados ao pedido**, informando a **quantidade de itens**.
+1. Em **Cliente**, busque o cliente pelo nome, CPF/CNPJ ou código. Se ele ainda não existir, use **Criar novo cliente** ou **Criar novo prospect**.
+2. Em **Sobre o pedido**, confira o **Tipo de transação**, a **Condição de pagamento**, a **Tabela de preço**, o **Vendedor** e a **Data de Entrega**. Vários campos vêm preenchidos pelo cadastro do cliente.
+3. Se o pedido nasceu de uma negociação, escolha o negócio em **Sobre o Negócio**.
+4. Em **Produto(s)**, digite o código do produto ou clique em **Adicionar Produto(s)**. Informe a quantidade e, se puder, o desconto.
+5. Clique em **Calcular Taxas** para ver os impostos e o **Total Geral** no **Resumo**.
+6. Clique em **Salvar** ou em **Salvar e Enviar**.
 
 </ListaCard>
 
-![Adicionar produtos ao pedido](https://i.imgur.com/ZTceReW.png)
+<ListaCard
+  titulo="Salvar ou Salvar e Enviar?"
+  items={[
+    { titulo: 'Salvar', desc: 'Guarda o pedido como orçamento. Ele continua no VendaAI e você pode mudar depois.' },
+    { titulo: 'Salvar e Enviar', desc: 'Calcula os impostos, guarda e envia o pedido. Se o pedido passar das regras da empresa (desconto, margem, crédito), ele vai para a Análise de Pedidos. Se não, segue para o ERP.' },
+  ]}
+/>
 
-Após preencher todos os **campos obrigatórios**, clique em **"Salvar"** para **finalizar e registrar o pedido no sistema**.
+No **Resumo**, **Total s/ Taxas** é o valor sem impostos e **Total Geral** é o valor com impostos. O [manual do Dashboard](/manual/dashboard) explica qual valor cada número usa.
+
+## Dúvidas frequentes
+
+<ListaCard
+  items={[
+    { titulo: 'Não aparece o botão Salvar e Enviar.', desc: 'O botão depende da sua permissão e da configuração da empresa. Ele também não aparece para pedidos de prospects: cadastre o prospect como cliente primeiro.' },
+    { titulo: 'O pedido foi para a Análise de Pedidos.', desc: 'Ele passou de alguma regra da empresa, como desconto ou crédito. Quem aprova vê o pedido na Análise de Pedidos. Depois da aprovação, o pedido segue.' },
+    { titulo: 'Não consigo editar o pedido.', desc: 'Depois de enviado ao ERP, a edição depende do status. Se precisar mudar, fale com quem administra os pedidos na empresa.' },
+  ]}
+/>

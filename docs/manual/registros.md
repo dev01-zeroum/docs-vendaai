@@ -1,6 +1,6 @@
 ---
 title: 'Registros'
-description: 'A aba Registros do VendaAI: central de cadastros da operação, de produtos a metas.'
+description: 'Registros do VendaAI: os cadastros que o sistema usa, de produtos e preços a status de pedido e vendedores, e onde fica cada um.'
 hide_title: true
 ---
 
@@ -9,103 +9,56 @@ import ListaCard from '@site/src/components/shared/ListaCard';
 
 <ManualHeader
   titulo="Registros"
-  resumo="Central de cadastros da operação, de produtos a metas.">
+  resumo="Os cadastros que o VendaAI usa e onde fica cada um.">
 
-A aba **Registros** disponibiliza acesso a diferentes áreas do sistema, permitindo consultar e gerenciar informações essenciais para a operação.
+Em **Registros** ficam os cadastros que o VendaAI usa nas vendas: produtos, preços, condições de pagamento, status de pedido, vendedores e outros. Muitos desses cadastros vêm do ERP e são atualizados por ele.
 
 </ManualHeader>
 
-## Categorias disponíveis
+## Onde fica cada cadastro
 
-Nela, estão disponíveis as seguintes categorias:
+![Menu Registros aberto, com os grupos de cadastros](/img/manual/registros/menu.jpg)
 
-<ListaCard>
+| Grupo | O que tem dentro |
+| --- | --- |
+| **Empresas** e **Filiais** | As empresas e as filiais em que se vende. |
+| **Clientes** | Contatos, cargos, centros de custo, grupos, regiões, segmentos e tipos de cliente. |
+| **Campanhas** | As campanhas de desconto. |
+| **CRM** | Funis de venda, canais de contato, tipos de tarefas e motivos de perda do negócio. Veja [Negócios e Atividades](/manual/negocios). |
+| **Endereços** | Cidades, estados, países e alíquotas por estado. |
+| **Envios** | Transportadoras e tipos de envio. |
+| **Pedidos** | Regras de negócio, tipos de transação, **status do pedido** e motivos de perda. O status do pedido define o que conta no [Dashboard](/manual/dashboard). |
+| **Tickets** | Tipos e status de ticket. |
+| **Produtos** | Produtos, kits, variações, tabelas de preço e as regras delas, estoques, unidades, grupos, marcas, categorias e opcionais. |
+| **Pagamentos** | Condições e métodos de pagamento. |
+| **Vendedores** | Os vendedores da empresa. |
+| **Etiquetas** | As etiquetas usadas em negócios e clientes. |
+| **Relatórios** | Os relatórios que a empresa publica no Dashboard. |
 
-- **Empresas**
-- **Filiais**
-- **Clientes**
-- **Marketplaces**
-- **Campanhas**
-- **Concorrentes**
-- **Fornecedores**
-- **CRM**
-- **Endereços**
-- **Envios**
-- **Pedidos**
-- **Tickets**
-- **Produtos**
-- **Pagamentos**
-- **Vendedores**
-- **Etiquetas**
-- **Metas**
+Alguns grupos aparecem só quando a empresa usa o recurso, como **Metas**, **Premiações**, **Marketplaces**, **Concorrentes**, **Fornecedores**, **Finanças** e **Roteirização**.
 
-</ListaCard>
+## Como todo cadastro funciona
 
-Cada uma dessas categorias possui subopções que permitem o gerenciamento detalhado das informações, além da execução de ações específicas. Isso facilita a administração dos dados e o acompanhamento dos processos operacionais.
+Todos os cadastros seguem o mesmo padrão: uma lista com busca, o botão **Ações** em cada linha (**Editar** e **Deletar**) e o botão **Criar** no canto superior direito. Veja o exemplo de **Empresas**:
 
----
-
-## Empresas
-
-Como exemplo da seção de registros, a área de **Empresas** permite consultar todas as empresas cadastradas no sistema ou registrar novas empresas.
-
-Para realizar o cadastro, é necessário informar:
+![Janela Criar nova empresa, com Nome, Código e Está ativo](/img/manual/registros/criar.jpg)
 
 <ListaCard>
 
-- **Nome**
-- **Código**
-- **Status** (ativo ou inativo)
+1. Abra o cadastro no menu **Registros**.
+2. Clique no botão **Criar** do canto superior direito (ex.: **Criar nova empresa**).
+3. Preencha os campos. O **Código** é o mesmo do ERP, quando o cadastro vem de lá.
+4. Deixe **Está ativo** marcado para o cadastro aparecer nas telas de venda.
+5. Clique em **Salvar**.
 
 </ListaCard>
 
-Após o cadastro, é possível pesquisar as empresas registradas, visualizando:
+## Dúvidas frequentes
 
-<ListaCard>
-
-- **Nome**
-- **Código**
-- **Status**
-
-</ListaCard>
-
-Além disso, a interface disponibiliza opções para **editar** ou **excluir** registros existentes, facilitando a manutenção das informações.
-
-![Listagem de empresas, com as opções de editar e excluir registros](https://i.imgur.com/2Pp2z6Z.png)
-
-A pesquisa é intuitiva e facilita a localização das empresas cadastradas, proporcionando uma gestão mais organizada e ágil das informações.
-
-### Criar uma nova empresa
-
-Para **registrar uma nova empresa**, clique no botão **“+ Criar nova empresa”**, localizado no canto superior direito da tela, conforme ilustrado na imagem abaixo:
-
-![Botão “+ Criar nova empresa” no canto superior direito](https://i.imgur.com/U4cmgPe.png)
-
-Após clicar no botão de criação, será exibido o pop-up **Criar Empresa**.
-
-Nele, é necessário preencher os seguintes campos:
-
-<ListaCard>
-
-- **Nome**
-- **Código**
-- **Está ativo?**
-
-</ListaCard>
-
-Após o preenchimento das informações, confirme o cadastro para concluir a criação da empresa.
-
-Segue abaixo a imagem de instrução:
-
-![Formulário de cadastro de empresa preenchido](https://i.imgur.com/OwRUBeQ.png)
-
-<ListaCard>
-
-1. Insira o **nome da empresa**.
-2. Informe o **código da empresa**.
-3. Caso deseje que a empresa fique ativa no **VendaAI**, marque a opção **"Está ativo?"**. Caso contrário, deixe a opção desmarcada.
-4. Após preencher as informações, clique em **Salvar**.
-
-</ListaCard>
-
-Pronto! A empresa será criada no **VendaAI**.
+<ListaCard
+  items={[
+    { titulo: 'Mudei um cadastro e ele voltou ao que era.', desc: 'O cadastro vem do ERP, que atualiza o VendaAI de tempos em tempos. Mude no ERP.' },
+    { titulo: 'Um produto ou uma condição não aparece no pedido.', desc: 'Confira se o cadastro está ativo e se está liberado para a empresa, a filial e a tabela de preço do pedido.' },
+    { titulo: 'Não vejo o menu Registros.', desc: 'Os cadastros ficam com quem administra o VendaAI na empresa. Peça a permissão, se precisar.' },
+  ]}
+/>

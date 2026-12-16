@@ -1,6 +1,6 @@
 ---
 title: 'Página Inicial'
-description: 'A Página Inicial do VendaAI: campanhas, comunicados e conteúdos institucionais do painel.'
+description: 'A Página Inicial do VendaAI: atalhos, comunicados da empresa, aprovações pendentes, atividades do dia e como publicar um comunicado.'
 hide_title: true
 ---
 
@@ -9,56 +9,61 @@ import ListaCard from '@site/src/components/shared/ListaCard';
 
 <ManualHeader
   titulo="Página Inicial"
-  resumo="Campanhas, comunicados e conteúdos institucionais do painel.">
+  resumo="O resumo do seu dia e os comunicados da empresa.">
 
-O **painel principal (Página Inicial)** do **VendaAI** é uma interface **intuitiva e organizada** para a **gestão de vendas, produtos e clientes**.
+A **Página Inicial** é a primeira tela depois do login. Ela mostra atalhos, os comunicados da empresa e o que precisa da sua atenção hoje.
 
 </ManualHeader>
 
-## Criando uma Página Inicial
+## O que aparece na tela
 
-Para **criar um conteúdo na Página Inicial**, siga os passos abaixo:
+![Página Inicial com atalhos, comunicados, aprovações pendentes e atividades do dia](/img/manual/inicio/pagina-inicial.jpg)
 
-<ListaCard>
+<ListaCard
+  items={[
+    { titulo: 'Atalhos', desc: 'Novo Pedido, Novo Cliente, Novo Negócio, Nova Atividade e as telas mais usadas. Cada atalho só aparece para quem tem acesso à tela.' },
+    { titulo: 'Comunicados (centro)', desc: 'Campanhas, avisos e vídeos que a empresa publica. Cada comunicado tem perfil e período de exibição.' },
+    { titulo: 'Aguardando Aprovação', desc: 'Os pedidos bloqueados que esperam a sua aprovação. Clique em "Ver todas as análises" para abrir a Análise de Pedidos. Aparece para quem aprova pedidos.' },
+    { titulo: 'Títulos atrasados', desc: 'Os títulos vencidos dos seus clientes. Aparece quando a empresa usa a consulta de títulos.' },
+    { titulo: 'Atividades do Dia', desc: 'As ligações, visitas e reuniões marcadas para hoje, com a situação de cada uma: Aguardando, Atrasado ou Finalizado.' },
+    { titulo: 'Últimas Atualizações', desc: 'O que acabou de acontecer nos pedidos: criação, envio ao ERP, mudança de status.' },
+  ]}
+/>
 
-1. Clique no botão **"Configurações"**.
-2. Selecione a opção **"Criar Conteúdo"**, conforme ilustrado na **imagem a seguir**:
+## Publicar um comunicado
 
-</ListaCard>
+Quem tem permissão para gerenciar conteúdos vê o botão **Configurações** no canto superior direito. Ele abre a lista de **Conteúdos**.
 
-![Opção “Criar Conteúdo” dentro do menu de Configurações](https://i.imgur.com/YvXWuMQ.png)
-
-Após iniciar a criação, preencha os **campos disponíveis** para inserir o **conteúdo desejado**, conforme descrito nos **tópicos a seguir**:
-
-![Formulário de criação de conteúdo da Página Inicial](https://i.imgur.com/KVgC4pz.png)
-
-## Campos do conteúdo
-
-Preencha os seguintes **campos** para configurar o conteúdo:
-
-<ListaCard>
-
-1. **Empresa** – Define a **empresa** na qual o conteúdo será exibido.
-2. **Filial** – Define a **filial** onde o conteúdo aparecerá.
-3. **Nome** – Descrição atribuída ao **novo conteúdo**.
-4. **Perfil** – Permite escolher se o conteúdo será exibido para **clientes**, **vendedores** ou **ambos**.
-5. **Conteúdo** – Campo destinado à inclusão de **imagens, vídeos e textos**, que serão exibidos na **tela inicial**.
-6. **Está Ativo** – Define se o conteúdo criado estará **ativo ou inativo**.
-
-</ListaCard>
-
-![Configurações de datas e código](https://i.imgur.com/s4a4bKG.png)
-
-## Período de exibição
-
-E os campos adicionais de período e identificação:
+![Lista de Conteúdos, com o botão Criar novo conteúdo](/img/manual/inicio/conteudos.jpg)
 
 <ListaCard>
 
-1. **Data inicial** – Define a **data de início da exibição** do conteúdo.
-2. **Data final** – Define a **data de término da exibição** do conteúdo.
-3. **Código** – Campo de **preenchimento livre** para identificação do conteúdo.
+1. Clique em **Configurações** e depois em **Criar novo conteúdo**.
+2. Dê um **Nome** ao conteúdo. O nome só aparece na lista, não na Página Inicial.
+3. Escolha o **Perfil** que vai ver o conteúdo: **Vendedor**, **Cliente** ou **Ambos**.
+4. Monte o **Conteúdo** no editor: texto, imagem, link, tabela ou vídeo.
+5. Preencha a **Data inicial** e a **Data final** da exibição.
+6. Clique em **Salvar**.
 
 </ListaCard>
 
-Após preencher os **campos necessários**, clique em **“Salvar”** para disponibilizar o conteúdo na **Página Inicial**.
+![Formulário Criar novo conteúdo](/img/manual/inicio/criar-conteudo.jpg)
+
+<ListaCard
+  titulo="Os outros campos"
+  items={[
+    { titulo: 'Empresa e Filial', desc: 'Deixe em branco para mostrar a todos. Preencha para mostrar só a quem trabalha naquela empresa ou filial.' },
+    { titulo: 'Ordem', desc: 'A posição do conteúdo na tela. O número menor aparece primeiro.' },
+    { titulo: 'Está ativo', desc: 'Desmarque para esconder o conteúdo sem apagar.' },
+  ]}
+/>
+
+## Dúvidas frequentes
+
+<ListaCard
+  items={[
+    { titulo: 'Publiquei um comunicado e ele não aparece.', desc: 'Confira quatro pontos: Está ativo marcado, hoje dentro da Data inicial e da Data final, o Perfil certo e a Empresa e a Filial de quem deveria ver.' },
+    { titulo: 'Não vejo o botão Configurações.', desc: 'O botão aparece só para quem tem permissão de criar, editar ou excluir conteúdos.' },
+    { titulo: 'O card Aguardando Aprovação não aparece.', desc: 'Ele aparece só para quem tem permissão de aprovar pedidos.' },
+  ]}
+/>

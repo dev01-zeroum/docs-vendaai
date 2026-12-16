@@ -1,6 +1,6 @@
 ---
-title: 'Negócios (CRM)'
-description: 'Negócios (CRM) no VendaAI: funis de vendas, oportunidades e acompanhamento das negociações.'
+title: 'Negócios e Atividades'
+description: 'O CRM do VendaAI: o funil de vendas, os negócios, as atividades (ligações, visitas e reuniões) e o calendário.'
 hide_title: true
 ---
 
@@ -8,163 +8,117 @@ import ManualHeader from '@site/src/components/manual/ManualHeader';
 import ListaCard from '@site/src/components/shared/ListaCard';
 
 <ManualHeader
-  titulo="Negócios (CRM)"
-  resumo="Funis de vendas, oportunidades e acompanhamento das negociações.">
+  titulo="Negócios e Atividades"
+  resumo="O funil de vendas e a agenda do time comercial.">
 
-O **painel de Negócios (CRM)** do **VendaAI** permite **gerenciar clientes de forma estruturada e estratégica**. Para isso, a plataforma possibilita o **cadastro de funis de vendas**, que definem as **etapas do processo comercial**, como, por exemplo, **positivação**, **contatos recebidos** e **prospecção**.
+Em **Negócios** você acompanha cada oportunidade de venda pelas etapas do funil. Em **Atividades** ficam as ligações, visitas e reuniões ligadas a esses negócios.
 
 </ManualHeader>
 
-Nos tópicos a seguir, serão apresentados os **procedimentos para cadastro e utilização** dessa funcionalidade.
+## O funil (Kanban)
 
-## 1 - Funil de Vendas (CRM)
+Abra **Negócios** no menu. Cada coluna é uma **etapa** do funil, e cada cartão é um **negócio**.
 
-O **Funil de Vendas** permite visualizar todas as **oportunidades comerciais em andamento**, organizadas de acordo com as **etapas do processo de vendas**.
+![Funil de vendas em colunas, com os negócios de cada etapa](/img/manual/negocios/kanban.jpg)
 
-Cada **coluna** representa uma **etapa do funil**, enquanto cada **cartão** corresponde a um **negócio em andamento**:
+<ListaCard
+  items={[
+    { titulo: 'Topo da coluna', desc: 'O nome da etapa, a soma dos valores e a quantidade de negócios.' },
+    { titulo: 'Mudar de etapa', desc: 'Arraste o cartão para outra coluna.' },
+    { titulo: 'Ícone no canto do cartão', desc: 'Calendário verde: tem atividade em dia. Relógio vermelho: tem atividade atrasada. Alerta amarelo: nenhuma atividade agendada.' },
+    { titulo: 'Trocar de funil', desc: 'Use o seletor no canto superior esquerdo (ex.: "Funil de Vendas"). A empresa pode ter vários funis.' },
+  ]}
+/>
 
-![Funil de vendas do CRM: cada coluna é uma etapa e cada cartão, um negócio em andamento](https://i.imgur.com/u1AwgUF.png)
+As abas do topo mostram os mesmos negócios de outros jeitos:
 
----
+- **Lista:** os negócios em tabela, com a etapa, o valor, a próxima atividade e a previsão de fechamento.
+- **Atividades** e **Calendário:** as atividades, explicadas mais abaixo.
+- **Agendas de Reunião:** páginas públicas em que o cliente escolhe um horário para uma reunião com você.
 
-## 2 - Como Criar um Funil de Vendas no VendaAI
+![Negócios na aba Lista](/img/manual/negocios/lista.jpg)
 
-O **Funil de Vendas** define as **etapas do processo comercial** no **CRM**, permitindo acompanhar a **evolução dos negócios** desde o **primeiro contato** até a **conclusão da venda**.
+## Criar um negócio
 
-### 2.1 - Acesse o módulo CRM
+Clique em **+ Negócio**, no canto superior direito.
 
-Acesse o **menu lateral** e clique em **“Negócios”**. Em seguida, selecione o botão **“Modelo”**, localizado no **topo da tela**. Depois clique em **“+ Criar Novo Funil”** :
-
-![Botão “Modelo” e opção “+ Criar Novo Funil” no módulo Negócios](https://i.imgur.com/3GJxshc.png)
-
-Preencha as informações principais:
-
-![Formulário de criação do funil, com as informações principais](https://i.imgur.com/zV44NGQ.png)
-
-Preencha os seguintes **campos** para configurar o **Funil de Vendas**:
-
-<ListaCard>
-
-1. **Nome do Funil** – Define o **nome que identifica o processo**, como por exemplo: *Funil de Novos Clientes* ou *Funil de Representantes*.
-2. **Possui valor recorrente?** – Marque esta opção caso o funil seja utilizado para **vendas com cobrança recorrente**, como **mensalidades** ou **contratos**.
-3. **Probabilidade de Negócio** – Indica a **probabilidade de conversão** do negócio ao longo do funil.
-4. **Está Ativo** – Deve permanecer marcado para que o funil fique **disponível para os usuários**.
-5. **Tipo** – Selecione a opção **”Vendas”**, atualmente o **único tipo disponível**.
-
-</ListaCard>
-
-### 2.2 - Definir as Etapas do Funil
-
-As **etapas do funil** representam o **avanço do negócio** dentro do **processo comercial**.
-
-Clique em **“Adicionar Etapa”** e defina o **nome de cada fase**, de acordo com o fluxo de vendas da empresa.
-
-**Exemplo de sequência recomendada:**
-
-![Exemplo de sequência recomendada de etapas do funil](https://i.imgur.com/2PcQ1NC.png)
-
----
-
-![Etapas do funil já cadastradas](https://i.imgur.com/fSWcrmj.png)
+![Janela Criar novo negócio](/img/manual/negocios/criar-negocio.jpg)
 
 <ListaCard>
 
-1. **Sem Contato**
-2. **Contato Feito**
-3. **Identificação do Interesse**
-4. **Apresentação**
-5. **Proposta Enviada**
-6. **Negócio Fechado**
+1. Busque a **Empresa / Cliente**. Você também pode buscar um prospect ou criar um novo.
+2. Confira o **Funil** e clique na **Etapa do Funil** em que o negócio começa.
+3. Escolha o **Responsável**.
+4. Preencha, se quiser: **Nome do Negócio**, **Canal de Contato**, **Previsão de fechamento**, **Etiquetas** e **Valor**.
+5. Na aba **Produtos**, adicione os produtos da proposta. Na aba **Contatos**, as pessoas do cliente.
+6. Clique em **Criar**.
 
 </ListaCard>
 
-### 2.3 - Configure os Acessos (Opcional)
+## Acompanhar e fechar um negócio
 
-Se desejar **restringir o uso do funil** a determinados **usuários ou filiais**, preencha os **campos disponíveis** conforme necessário:
+Clique num cartão para abrir o negócio.
 
-![Campos para restringir o funil a determinados usuários ou filiais](https://i.imgur.com/dvEwG0V.png)
+![Negócio aberto, com as etapas, os detalhes, as anotações e as próximas atividades](/img/manual/negocios/negocio.jpg)
+
+<ListaCard
+  items={[
+    { titulo: 'Etapas no topo', desc: 'Clique numa etapa para mover o negócio. Abaixo de cada etapa aparece há quanto tempo o negócio está nela.' },
+    { titulo: 'Ganho e Perdido', desc: 'Encerram o negócio. Em Perdido, você informa o motivo da perda. Negócios encerrados saem do Kanban.' },
+    { titulo: 'Anotações, Atividades, Vendas e Anexos', desc: 'Registre o que foi conversado, agende a próxima atividade, crie um pedido ligado ao negócio ou anexe arquivos.' },
+    { titulo: 'Timeline', desc: 'O histórico do negócio: mudanças de etapa, anotações e atividades.' },
+  ]}
+/>
+
+## Atividades
+
+Abra **Atividades** no menu (ou a aba **Atividades** dentro de Negócios). A lista mostra todas as atividades do funil escolhido.
+
+![Lista de atividades, com tipo, status, negócio, datas e responsável](/img/manual/negocios/atividades.jpg)
+
+<ListaCard
+  items={[
+    { titulo: 'Tipo', desc: 'Ligar, Tarefa, Prazo, Email ou Reunião. A empresa cadastra os tipos em Registros > CRM.' },
+    { titulo: 'Status', desc: 'Aguardando: ainda vai acontecer. Atrasado: a data final passou e a atividade não foi concluída. Finalizado: concluída.' },
+    { titulo: 'Nova atividade', desc: 'Clique em + Atividade, escolha o tipo, o negócio, o responsável e as datas.' },
+    { titulo: 'Concluir', desc: 'Marque a bolinha da atividade dentro do negócio, ou abra a atividade e conclua.' },
+  ]}
+/>
+
+A aba **Calendário** mostra as mesmas atividades por **Mês**, **Semana**, **Dias úteis** ou **Agenda**. As cores seguem o status: azul aguardando, verde finalizado, laranja finalizado com atraso e vermelho atrasado.
+
+![Calendário de atividades no modo Mês](/img/manual/negocios/calendario.jpg)
+
+## Criar ou mudar um funil
+
+No seletor de funil, clique em **Criar Novo Funil**. Para mudar um funil que já existe, use **Registros > CRM > Funis de Venda**.
+
+![Tela de criação do funil, com o nome, o tipo, as etapas e os acessos](/img/manual/negocios/criar-funil.jpg)
 
 <ListaCard>
 
-- **Usuários** – Permite liberar o acesso apenas para **pessoas específicas** (utilize a opção **”+ Adicionar membro”**).
-- **Autorizações** – Define o acesso com base no **nível de permissão** dos usuários.
-- **Unidades Organizacionais** – Permite limitar o acesso por **filial** ou **grupo organizacional**.
+1. Dê um **Nome do Funil** e marque o **Tipo** Vendas.
+2. Em **Etapas do Funil**, ajuste o nome e a cor de cada etapa. Use **Nova Etapa** para acrescentar e **Excluir Etapa** para tirar.
+3. Em **Acessos**, escolha quem usa o funil: **Usuários**, **Autorizações** (perfis) ou **Unidades organizacionais**. Deixe em branco para liberar a todos.
+4. Salve.
 
 </ListaCard>
 
-![Configuração de acessos do funil por usuários, autorizações e unidades organizacionais](https://i.imgur.com/ANlIe8G.png)
+<ListaCard
+  titulo="As opções do funil"
+  items={[
+    { titulo: 'Possui valor recorrente?', desc: 'Mostra o campo de valor recorrente no negócio, para mensalidades e contratos.' },
+    { titulo: 'Probabilidade de negócio', desc: 'Usa a probabilidade de cada etapa para estimar o valor esperado do funil.' },
+    { titulo: 'Avisar estagnados', desc: 'Em cada etapa, marca o negócio que ficou parado mais dias que o limite.' },
+  ]}
+/>
 
-Se os **campos de acesso** forem deixados em branco, todos os **usuários com acesso ao CRM** poderão utilizar o **funil**.
+## Dúvidas frequentes
 
-Clique em **“Salvar”**.
-
-Após isso, o **novo funil** será exibido na **lista de funis** e poderá ser selecionado no **CRM** ao criar novos **negócios**.
-
----
-
-## 3 - Teste o Funil
-
-<ListaCard>
-
-1. Volte à tela de Negócios (CRM).
-2. No menu, selecione o funil que acabou de criar:
-
-</ListaCard>
-
-![Seleção do funil recém-criado no menu da tela de Negócios](https://i.imgur.com/98l1WMu.png)
-
----
-
-## 4 - Cadastro de Novos Negócios
-
-Para realizar o **cadastro de novos negócios**, utilize o botão **“+ Negócio”**, localizado na **parte superior direita da tela**:
-
-![Botão “+ Negócio” na parte superior direita da tela](https://i.imgur.com/s0xPs3m.png)
-
-Ao selecionar essa opção, será possível **criar um novo negócio** no **CRM do VendaAI**:
-
-![Formulário de criação de um novo negócio no CRM](https://i.imgur.com/7ZPIiKB.png)
-
-<ListaCard>
-
-1. **Defina um Nome para o Negócio** e selecione o **Modelo** adequado.
-2. Informe o **responsável pelo negócio**.
-3. Busque ou cadastre uma **Empresa / Cliente**.
-4. Selecione a **Etapa do Funil** e o **Funil atual**.
-5. Adicione a **previsão de fechamento** e, se necessário, inclua **etiquetas**.
-6. Informe o **Valor Recorrente** ou o **Valor Único** do negócio.
-7. Preencha as informações de **Contato** e selecione o **Canal de Contato** utilizado.
-8. Adicione os **produtos relacionados ao negócio**.
-9. Clique em **”+ Criar”** para finalizar o cadastro.
-
-</ListaCard>
-
----
-
-## 5 - Boas Práticas
-
-<ListaCard>
-
-- Utilize **nomes de etapas claros e objetivos**.
-- Evite criar **muitas etapas**, mantendo o fluxo **simples** e **fácil de visualizar**.
-- Revise periodicamente o **funil de vendas** para garantir que ele reflita o **processo comercial atual**.
-
-</ListaCard>
-
-O **CRM do VendaAI** apresenta um ambiente organizado em **colunas**, no qual cada etapa do **processo de vendas** é exibida de forma clara.
-
-As colunas podem incluir etapas como:
-
-<ListaCard>
-
-- **Sem Contato**
-- **Contato Feito**
-- **Identificação do Interesse**
-- **Apresentação**
-- **Proposta Enviada**
-
-</ListaCard>
-
-Cada coluna reúne os **negócios em andamento** e seus respectivos **valores**, facilitando o acompanhamento das oportunidades comerciais.
-
-O **VendaAI** oferece um ambiente **intuitivo e estratégico** para o gerenciamento de negócios, permitindo o **acompanhamento detalhado de cada etapa do funil de vendas** e contribuindo para uma melhor **organização comercial** e **tomada de decisões estratégicas**.
+<ListaCard
+  items={[
+    { titulo: 'Um negócio sumiu do Kanban.', desc: 'Ele foi marcado como Ganho ou Perdido, ou está em outro funil. Use os Filtros para ver os encerrados.' },
+    { titulo: 'Não vejo um funil no seletor.', desc: 'O funil pode ter acesso restrito a alguns usuários, perfis ou unidades. Peça a liberação ao administrador.' },
+    { titulo: 'A atividade ficou Atrasada.', desc: 'A data final passou e ela não foi concluída. Conclua ou mude a data.' },
+  ]}
+/>
