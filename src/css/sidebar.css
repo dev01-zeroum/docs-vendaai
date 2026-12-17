@@ -1,0 +1,625 @@
+/* ============================================================
+ * SIDEBAR — menu lateral da documentação
+ * ------------------------------------------------------------
+ * Três áreas (src/theme/DocSidebar/Desktop): a árvore com rolagem
+ * própria, o rodapé fixo (Fale Conosco e recolher) e, recolhida, o
+ * trilho só com os ícones. Fundo grafite no escuro, um só azul de
+ * destaque (o --vendaai-accent) e linhas finas mostrando a hierarquia.
+ * No celular vale só a parte da árvore.
+ * ============================================================ */
+
+/* ----- Ícones (Lucide, licença ISC) -----
+ * Desenhados como máscara: a cor vem do currentColor de quem usa, e o
+ * mesmo desenho serve para a árvore, o rodapé e o trilho. */
+:root {
+  --zx-icone-inicio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/%3E%3Cpath d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");
+  --zx-icone-vendaai: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E");
+  --zx-icone-zumdesk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z'/%3E%3Cpath d='M21 16v2a4 4 0 0 1-4 4h-5'/%3E%3C/svg%3E");
+  --zx-icone-dosan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/%3E%3Cpath d='M15 18H9'/%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3Ccircle cx='7' cy='18' r='2'/%3E%3C/svg%3E");
+  --zx-icone-seubi: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'/%3E%3Cpath d='M18 17V9'/%3E%3Cpath d='M13 17V5'/%3E%3Cpath d='M8 17v-3'/%3E%3C/svg%3E");
+  --zx-icone-suporte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m4.93 4.93 4.24 4.24'/%3E%3Cpath d='m14.83 9.17 4.24-4.24'/%3E%3Cpath d='m14.83 14.83 4.24 4.24'/%3E%3Cpath d='m9.17 14.83-4.24 4.24'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E");
+  --zx-icone-comercial: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3Crect width='20' height='14' x='2' y='6' rx='2'/%3E%3C/svg%3E");
+  --zx-icone-pagina: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+  --zx-icone-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+}
+
+:root:root {
+  /* Largura do trilho quando o menu está recolhido */
+  --doc-sidebar-hidden-width: 60px;
+  --ifm-menu-color: var(--vendaai-text-muted);
+
+  --zx-sb-fundo: #f8f9fa;
+  --zx-sb-hover: rgba(15, 23, 42, 0.05);
+  --zx-sb-linha: #e4e6ea;
+  --zx-sb-icone: #8a8f98;
+}
+
+[data-theme='dark']:root {
+  --zx-sb-fundo: #161618;
+  --zx-sb-hover: rgba(255, 255, 255, 0.045);
+  --zx-sb-linha: #2c2d32;
+  --zx-sb-icone: #7f8088;
+}
+
+.zx-icone {
+  flex: none;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--zx-icone) center / contain no-repeat;
+  mask: var(--zx-icone) center / contain no-repeat;
+}
+
+.zx-icone--inicio,
+.sidebar-inicio {
+  --zx-icone: var(--zx-icone-inicio);
+}
+.zx-icone--vendaai,
+.sidebar-produto--vendaai {
+  --zx-icone: var(--zx-icone-vendaai);
+}
+.zx-icone--zumdesk,
+.sidebar-produto--zumdesk {
+  --zx-icone: var(--zx-icone-zumdesk);
+}
+.zx-icone--dosan,
+.sidebar-produto--dosan {
+  --zx-icone: var(--zx-icone-dosan);
+}
+.zx-icone--seubi,
+.sidebar-produto--seubi {
+  --zx-icone: var(--zx-icone-seubi);
+}
+.zx-icone--suporte,
+.sidebar-fale-conosco {
+  --zx-icone: var(--zx-icone-suporte);
+}
+.zx-icone--comercial {
+  --zx-icone: var(--zx-icone-comercial);
+}
+.zx-icone--pagina {
+  --zx-icone: var(--zx-icone-pagina);
+}
+
+/* ============================================================
+ * Moldura (computador)
+ * ============================================================ */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container {
+    background-color: var(--zx-sb-fundo);
+    border-right: 1px solid var(--zx-sb-linha) !important;
+  }
+
+  /* Recolhida: sem o cursor de "clique em qualquer lugar" do padrão. */
+  .theme-doc-sidebar-container[class*='docSidebarContainerHidden'] {
+    cursor: auto;
+  }
+
+  /* O recorte só sai quando o trilho já está na tela, para as dicas
+   * saírem por cima da página. Durante a animação ele fica: é o que
+   * esconde o menu enquanto a largura muda. */
+  .theme-doc-sidebar-container:has(.zx-trilho) {
+    clip-path: none;
+    z-index: 3;
+  }
+
+  /* Largura fixa: enquanto a faixa encolhe ou cresce, o menu é cortado
+   * em vez de espremido (sem texto quebrando linha no meio da animação).
+   * Ao recolher, ele também some de leve antes do trilho aparecer. */
+  .zx-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: var(--doc-sidebar-width);
+    height: 100%;
+    padding-top: var(--ifm-navbar-height);
+    transition: opacity 0.15s ease;
+  }
+
+  [class*='docSidebarContainerHidden'] .zx-sidebar {
+    opacity: 0;
+  }
+
+  /* Área 1: a árvore, com rolagem só dela */
+  .zx-sidebar__arvore {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 0.5rem 1.25rem 0.75rem !important;
+  }
+
+  /* Área 2: rodapé fixo. Os atalhos à esquerda e, no canto, o botão de
+   * recolher, pequeno e só com o ícone. */
+  .zx-sidebar__rodape {
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem 0.6rem;
+    border-top: 1px solid var(--zx-sb-linha);
+  }
+
+  .zx-sidebar__atalhos {
+    flex: 1 1 auto;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .zx-sidebar__atalho {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.42rem 0.6rem;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    color: var(--vendaai-text-muted);
+    text-decoration: none !important;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .zx-sidebar__recolher {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--vendaai-text-muted);
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .zx-sidebar__atalho .zx-icone,
+  .zx-sidebar__recolher .zx-painel {
+    color: var(--zx-sb-icone);
+    transition: color 0.15s ease;
+  }
+
+  .zx-sidebar__atalho:hover,
+  .zx-sidebar__recolher:hover {
+    color: var(--vendaai-text-strong);
+    background-color: var(--zx-sb-hover);
+  }
+
+  .zx-sidebar__atalho:hover .zx-icone,
+  .zx-sidebar__recolher:hover .zx-painel {
+    color: currentColor;
+  }
+
+  .zx-sidebar__atalho--ativo,
+  .zx-sidebar__atalho--ativo .zx-icone {
+    color: var(--vendaai-accent) !important;
+  }
+
+  .zx-sidebar__atalho--ativo {
+    font-weight: 500;
+    background-color: var(--vendaai-tint);
+  }
+
+  /* Área 3: o trilho de ícones (menu recolhido) */
+  @keyframes zx-trilho-entrada {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .zx-trilho {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: calc(var(--ifm-navbar-height) + 1rem) 0 0.6rem;
+    animation: zx-trilho-entrada 0.15s ease-out;
+  }
+
+  .zx-trilho__lista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .zx-trilho__lista--rodape {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--zx-sb-linha);
+    margin: 0 0.6rem;
+  }
+
+  .zx-trilho__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--zx-sb-icone);
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .zx-trilho__item .zx-icone {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Expandir: mesmo tamanho do botão de recolher do menu aberto */
+  .zx-trilho__item--expandir {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+
+  .zx-trilho__item:hover,
+  .zx-trilho__item:focus-visible {
+    color: var(--vendaai-text-strong);
+    background-color: var(--zx-sb-hover);
+  }
+
+  .zx-trilho__item--ativo,
+  .zx-trilho__item--ativo:hover {
+    color: var(--vendaai-accent);
+    background-color: var(--vendaai-tint);
+  }
+
+  /* Dica com o nome, à direita do ícone */
+  .zx-trilho__item::after {
+    content: attr(data-dica);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background-color: var(--vendaai-text-strong);
+    color: var(--vendaai-surface);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-4px, -50%);
+    transition:
+      opacity 0.12s ease,
+      transform 0.12s ease;
+  }
+
+  .zx-trilho__item:hover::after,
+  .zx-trilho__item:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  /* ----- Botões de recolher e expandir: ícone que gira -----
+   * O ícone é um painel com divisória e seta (IconePainel, em
+   * DocSidebar/Desktop). Ele gira sempre no sentido horário:
+   *   - recolhendo: meia-volta, de 0° a 180°, terminando com a seta para
+   *     a direita, que é como ele fica parado no trilho;
+   *   - expandindo: a outra meia-volta, de 180° a 360°, terminando com a
+   *     seta para a esquerda, com um leve "passar do ponto" no fim;
+   *   - hover: a seta dá um empurrãozinho para onde o menu vai;
+   *   - clique: o botão afunda de leve.
+   * O giro de recolher dura o mesmo que a faixa leva para encolher
+   * (0,2s), porque é no fim dela que o trilho toma o lugar do menu. */
+  .zx-painel {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    overflow: visible;
+    transform-origin: center;
+  }
+
+  .zx-painel--abrir {
+    transform: rotate(180deg);
+  }
+
+  .zx-painel__seta {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s ease;
+  }
+
+  .zx-sidebar__recolher,
+  .zx-trilho__item--expandir {
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease,
+      transform 0.1s ease;
+  }
+
+  .zx-sidebar__recolher:active,
+  .zx-trilho__item--expandir:active {
+    transform: scale(0.88);
+  }
+
+  /* A seta está desenhada apontando para a esquerda; no trilho o ícone
+   * todo está girado, então o mesmo empurrão aparece para a direita. */
+  .zx-sidebar__recolher:hover .zx-painel__seta,
+  .zx-trilho__item--expandir:hover .zx-painel__seta {
+    transform: translateX(-1.5px);
+  }
+
+  /* Recolhendo: o menu ainda está na tela, com a faixa já marcada como
+   * recolhida. O ícone gira enquanto o menu some. */
+  .zx-sidebar__recolher .zx-painel {
+    transition:
+      color 0.15s ease,
+      transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [class*='docSidebarContainerHidden'] .zx-sidebar__recolher .zx-painel {
+    transform: rotate(180deg);
+  }
+
+  [class*='docSidebarContainerHidden'] .zx-sidebar__recolher .zx-painel__seta {
+    transform: none;
+  }
+
+  [class*='docSidebarContainerHidden'] .zx-sidebar {
+    transition-delay: 0.05s;
+  }
+
+  /* Expandindo: o trilho some na hora e o botão do menu que aparece
+   * completa a volta, de 180° a 360° (que é o mesmo que 0°). */
+  @keyframes zx-painel-gira-abre {
+    from {
+      transform: rotate(180deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .zx-sidebar--abrindo .zx-sidebar__recolher .zx-painel {
+    animation: zx-painel-gira-abre 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-painel,
+  .zx-painel__seta {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+ * Árvore (computador e celular)
+ * ============================================================ */
+.theme-doc-sidebar-menu {
+  font-size: 0.875rem;
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  position: relative;
+  border-radius: 7px;
+  line-height: 1.35;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* ----- Nível 1: Página Inicial e produtos, com ícone ----- */
+.theme-doc-sidebar-menu > li {
+  margin-top: 1px;
+}
+
+.theme-doc-sidebar-menu > li > .menu__link,
+.theme-doc-sidebar-menu > li > .menu__list-item-collapsible > .menu__link {
+  gap: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vendaai-text);
+}
+
+.theme-doc-sidebar-menu > li > .menu__link::before,
+.theme-doc-sidebar-menu > li > .menu__list-item-collapsible > .menu__link::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--zx-sb-icone);
+  -webkit-mask: var(--zx-icone, var(--zx-icone-pagina)) center / contain no-repeat;
+  mask: var(--zx-icone, var(--zx-icone-pagina)) center / contain no-repeat;
+  transition: background-color 0.15s ease;
+}
+
+/* Rótulo "Produtos" entre a Página Inicial e os produtos */
+.theme-doc-sidebar-menu > .sidebar-inicio + .sidebar-produto::before {
+  content: 'Produtos';
+  display: block;
+  margin: 1.1rem 0.6rem 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vendaai-text-muted);
+}
+
+/* Produto da página aberta: nome forte e ícone no azul */
+.theme-doc-sidebar-menu > li > .menu__list-item-collapsible > .menu__link--active,
+.theme-doc-sidebar-menu > li > .menu__link--active {
+  font-weight: 600;
+  color: var(--vendaai-text-strong);
+}
+
+.theme-doc-sidebar-menu > li > .menu__list-item-collapsible > .menu__link--active::before,
+.theme-doc-sidebar-menu > li > .menu__link--active::before {
+  background-color: var(--vendaai-accent);
+}
+
+/* ----- Linhas: fundo só no hover; a seta divide a linha com o link ----- */
+.theme-doc-sidebar-menu .menu__list-item-collapsible {
+  border-radius: 7px;
+  transition: background-color 0.15s ease;
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible:hover,
+.theme-doc-sidebar-menu .theme-doc-sidebar-item-link > .menu__link:hover {
+  background-color: var(--zx-sb-hover);
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible .menu__link,
+.theme-doc-sidebar-menu .menu__list-item-collapsible .menu__link:hover,
+.theme-doc-sidebar-menu .menu__list-item-collapsible .menu__link--active,
+.theme-doc-sidebar-menu .menu__caret,
+.theme-doc-sidebar-menu .menu__caret:hover {
+  background: transparent;
+}
+
+.theme-doc-sidebar-menu .menu__list-item-collapsible:hover > .menu__link {
+  color: var(--vendaai-text-strong);
+}
+
+/* ----- Seta de abrir/fechar: o mesmo chevron em todos os níveis ----- */
+.theme-doc-sidebar-menu .menu__caret {
+  padding: 0 0.55rem;
+}
+
+.theme-doc-sidebar-menu .menu__caret::before,
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  background: var(--zx-sb-icone);
+  filter: none;
+  -webkit-mask: var(--zx-icone-seta) center / contain no-repeat;
+  mask: var(--zx-icone-seta) center / contain no-repeat;
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.theme-doc-sidebar-menu .menu__list-item--collapsed .menu__caret::before,
+.theme-doc-sidebar-menu .menu__list-item--collapsed .menu__link--sublist-caret::after {
+  transform: rotate(0deg);
+}
+
+/* ----- Filhos: linha guia vertical ----- */
+.theme-doc-sidebar-menu .menu__list {
+  margin: 0.15rem 0 0.35rem 1.1rem;
+  padding-left: 0.55rem;
+  border-left: 1px solid var(--zx-sb-linha);
+}
+
+/* Nível 2 em diante (dentro dos produtos) */
+.theme-doc-sidebar-menu .menu__list .menu__link {
+  padding: 0.36rem 0.6rem;
+  font-size: 0.845rem;
+  color: var(--vendaai-text-muted);
+}
+
+/* Subgrupos (Atualizações, Manual): um degrau acima das páginas */
+.theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible > .menu__link {
+  font-weight: 600;
+  color: var(--vendaai-text);
+}
+
+.theme-doc-sidebar-item-category-level-2 + .theme-doc-sidebar-item-category-level-2 {
+  margin-top: 0.1rem;
+}
+
+.theme-doc-sidebar-menu .theme-doc-sidebar-item-link > .menu__link:hover {
+  color: var(--vendaai-text-strong);
+}
+
+/* ----- Página aberta: fundo azul suave e marca sobre a linha guia ----- */
+.theme-doc-sidebar-menu .menu__list .theme-doc-sidebar-item-link > .menu__link--active {
+  font-weight: 500;
+  color: var(--vendaai-accent);
+  background-color: var(--vendaai-tint);
+}
+
+.theme-doc-sidebar-menu
+  .menu__list
+  > .theme-doc-sidebar-item-link
+  > .menu__link--active::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  left: calc(-0.55rem - 1.5px);
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--ifm-color-primary);
+}
+
+/* ----- Etiquetas (Novo, Atualizado, atual) logo após o nome -----
+ * O nome vem num span em bloco (linkLabel_*, com hash); em linha, a
+ * etiqueta acompanha a última palavra em vez de ficar na borda. */
+.theme-doc-sidebar-menu .selo-menu > .menu__link,
+.theme-doc-sidebar-menu .sidebar-edicao-atual > .menu__link {
+  display: block;
+}
+
+.theme-doc-sidebar-menu .selo-menu > .menu__link > [class*='linkLabel'],
+.theme-doc-sidebar-menu .sidebar-edicao-atual > .menu__link > [class*='linkLabel'] {
+  display: inline;
+}
+
+.theme-doc-sidebar-menu .selo-menu > .menu__link::after,
+.theme-doc-sidebar-menu .sidebar-edicao-atual > .menu__link::after {
+  display: inline-block;
+  margin-left: 0.4rem;
+  vertical-align: 0.08rem;
+}
+
+/* ----- Linha antes do Fale Conosco (só aparece no celular) ----- */
+.theme-doc-sidebar-menu > .sidebar-divisor {
+  margin: 0.75rem 0.6rem;
+  padding: 0;
+  border-top: 1px solid var(--zx-sb-linha);
+}
+
+/* ----- Barra de rolagem discreta ----- */
+.theme-doc-sidebar-container .menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.theme-doc-sidebar-container .menu::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+}
+
+.theme-doc-sidebar-container .menu:hover::-webkit-scrollbar-thumb {
+  background-color: var(--zx-sb-linha);
+}
+
+/* ----- Etiqueta da edição vigente do Boletim -----
+ * Responde a "qual é a edição mais recente?" sem exibir data: a data já
+ * está no cabeçalho da própria edição ("Publicado em..."), e o que falta
+ * no menu é saber onde é o topo da pilha. A className vem do sidebars.js
+ * e migra para a edição nova a cada publicação. */
+.sidebar-edicao-atual > .menu__link::after {
+  content: 'atual';
+  margin-left: 0.45rem;
+  padding: 0.06rem 0.4rem 0.1rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vendaai-accent);
+  background-color: var(--vendaai-tint);
+}
+

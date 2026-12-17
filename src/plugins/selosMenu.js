@@ -71,6 +71,25 @@ module.exports = function selosMenu(context) {
           if (h.criado >= limite) selos[doc.permalink] = 'novo';
           else if (h.alterado >= limite) selos[doc.permalink] = 'atualizado';
         }
+
+        // Num grupo do menu com várias páginas novas (um produto que acabou
+        // de entrar, por exemplo), só a primeira mostra "Novo": a etiqueta
+        // repetida em todas as abas deixa de chamar atenção.
+        const permalinks = Object.fromEntries(versao.docs.map((d) => [d.id, d.permalink]));
+        const umNovoPorGrupo = (itens) => {
+          let jaTemNovo = false;
+          for (const item of itens) {
+            if (item.type === 'category') umNovoPorGrupo(item.items);
+            if (item.type !== 'doc') continue;
+            const permalink = permalinks[item.id];
+            if (selos[permalink] !== 'novo') continue;
+            if (jaTemNovo) delete selos[permalink];
+            jaTemNovo = true;
+          }
+        };
+        for (const sidebar of Object.values(versao.sidebars ?? {})) {
+          umNovoPorGrupo(sidebar);
+        }
       }
 
       actions.setGlobalData({selos});

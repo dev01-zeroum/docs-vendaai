@@ -17,27 +17,6 @@
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* ---------- Menu lateral ----------
- * Só texto: a home e um item por produto, no peso normal. */
-.theme-doc-sidebar-menu > .sidebar-produto {
-  margin-top: 0.1rem;
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-/* Seção aberta no tom do texto, sem a cor de destaque do tema. */
-.theme-doc-sidebar-item-category > .menu__list-item-collapsible > .menu__link--active {
-  color: var(--vendaai-text-strong);
-}
-.sidebar-produto > .menu__link,
-.sidebar-produto > .menu__list-item-collapsible > .menu__link {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--vendaai-text);
-}
-.theme-doc-sidebar-menu > .theme-doc-sidebar-item-link-level-1 > .menu__link {
-  font-weight: 500;
-}
-
 /* ---------- Home ----------
  * Cada card usa as cores do próprio produto (--zx-c1 e --zx-c2, vindas de
  * src/produtos.js): um topo tingido com o logo, e o destaque do
@@ -266,11 +245,6 @@
 .theme-doc-markdown .zx-inicio img.produto-logo {
   width: auto;
 }
-/* Recuo leve no conteúdo do produto, para ler a hierarquia. */
-.theme-doc-sidebar-menu > .sidebar-produto > .menu__list {
-  padding-left: 0.6rem;
-}
-
 /* ---------- Logo da ZEROUM na barra superior ----------
  * O tema fixa a altura do logo; a largura acompanha para não distorcer. */
 .navbar__logo {

@@ -71,6 +71,7 @@ module.exports = {
             require.resolve('./src/css/produtos.css'),
             require.resolve('./src/css/movimento.css'),
             require.resolve('./src/css/fale-conosco.css'),
+            require.resolve('./src/css/sidebar.css'),
           ],
         },
         sitemap: {

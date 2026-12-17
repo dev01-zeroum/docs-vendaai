@@ -17,11 +17,17 @@ module.exports = {
     },
   ],
 
-  // Menu principal: a home da ZEROUM e um item por produto, com o ícone
-  // dele (produtos.css, .sidebar-produto--*). Tudo
+  // Menu principal: a home da ZEROUM e um item por produto, cada um com o
+  // seu ícone (sidebar.css: .sidebar-inicio, .sidebar-produto--*). Tudo
   // começa recolhido; o produto da página atual abre sozinho.
   docs: [
-    {type: 'doc', id: 'home', label: 'Página Inicial', key: 'home-zeroum'},
+    {
+      type: 'doc',
+      id: 'home',
+      label: 'Página Inicial',
+      key: 'home-zeroum',
+      className: 'sidebar-inicio',
+    },
     {
       type: 'category',
       label: 'VendaAI',
@@ -162,8 +168,11 @@ module.exports = {
       ],
     },
     // Contato vale para todos os produtos: fica fora deles, depois de uma
-    // linha (custom.css, .sidebar-divisor). Clicar abre o Suporte (com as
+    // linha (sidebar.css, .sidebar-divisor). Clicar abre o Suporte (com as
     // sugestões no fim), que é o que o cliente mais procura; o Comercial fica dentro.
+    // No computador, o .sidebar-fale-conosco sai da árvore e vai para o
+    // rodapé fixo do menu (src/theme/DocSidebar/Desktop); no celular
+    // continua aqui, no fim da lista.
     {
       type: 'html',
       value: '<span aria-hidden="true"></span>',
@@ -173,6 +182,7 @@ module.exports = {
     {
       type: 'category',
       label: 'Fale Conosco',
+      className: 'sidebar-fale-conosco',
       link: {type: 'doc', id: 'fale-conosco/duvidas'},
       items: [{type: 'doc', id: 'fale-conosco/comercial', label: 'Comercial'}],
     },
